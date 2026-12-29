@@ -1,5 +1,5 @@
 # Doubao Jewelry PDP Skill Updates
 
-- Latest Bundle Version: `2.2.1` (2026-12-29)
+- Latest Bundle Version: `2.2.2` (2026-12-29)
 - Manifest: `https://yjyx88.github.io/jewelry-pdp-skill-updates/manifest.json`
 - Latest Skill Package: `https://yjyx88.github.io/jewelry-pdp-skill-updates/releases/jewelry-pdp-generator-latest.skill`
