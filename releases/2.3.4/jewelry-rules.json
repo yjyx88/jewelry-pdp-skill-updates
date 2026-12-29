@@ -1,0 +1,564 @@
+{
+  "version": "2.1.0",
+  "categoryOrder": [
+    "diamond", "crystal", "pearl", "gold", "kgold",
+    "silver", "hetian", "jadeite", "turquoise", "bodhi"
+  ],
+  "categories": {
+    "diamond": {
+      "id": "diamond",
+      "label": "钻石",
+      "icon": "💎",
+      "en": "DIAMOND",
+      "defaultTemplate": "template-v2",
+      "requiredHint": "钻石必须明确选择定名（天然钻石 / 培育钻石 / 莫桑石），主石超 0.08 ct 需展示 4C。",
+      "coreSpecFields": [
+        ["goldWeight", "金重约"],
+        ["carat", "钻石重量"],
+        ["size", "尺寸规格"],
+        ["metal", "金属材质"]
+      ],
+      "namingField": "naming",
+      "fields": [
+        { "key": "naming", "label": "定名（必填）", "type": "select", "required": true, "options": ["天然钻石", "培育钻石", "莫桑石（合成碳硅石）"] },
+        { "key": "style", "label": "款式", "type": "select_or_custom", "options": ["戒指", "项链 / 吊坠", "耳饰", "手链"], "placeholder": "其他款式直接输入" },
+        { "key": "setting", "label": "镶嵌方式", "type": "select_or_custom", "options": ["一颗主石", "主石 + 碎钻", "只有碎钻（群镶）"], "placeholder": "如 包镶 / 爪镶 / 微镶" },
+        { "key": "metal", "label": "金属材质与纯度", "type": "select_or_custom", "options": ["18K 金（Au750）", "铂金 PT950", "S925 银"], "placeholder": "其他材质直接输入" },
+        { "key": "goldWeight", "label": "金重", "type": "text", "placeholder": "如 0.30 g" },
+        { "key": "carat", "label": "主石 / 钻石总重（ct）", "type": "text", "placeholder": "如 0.50 ct 或 钻石 12 颗，总重约 0.15 ct" },
+        { "key": "size", "label": "尺寸规格", "type": "text", "placeholder": "如 高 17.5 mm 宽 6 mm / 链长 45 cm / 戒圈 10-16 号" },
+        { "key": "growthMethod", "label": "生长方式（培育钻填）", "type": "select", "options": ["", "CVD", "HPHT"] },
+        { "key": "shape", "label": "钻石形状", "type": "text", "placeholder": "如 圆形明亮式 / 公主方 / 梨形" },
+        { "key": "fluorescence", "label": "荧光（有则填）", "type": "text", "placeholder": "如 无（None）/ 弱（Faint）" }
+      ],
+      "grades": [
+        { "key": "color", "label": "颜色", "options": ["D-F 极白", "G-H 优白", "I-J 白", "K 以下"], "desc": "色级越靠左越无色通透" },
+        { "key": "clarity", "label": "净度", "options": ["FL-IF", "VVS", "VS", "SI", "P"], "desc": "10 倍放大镜下净度等级" },
+        { "key": "cut", "label": "切工", "options": ["EX 极好", "VG 很好", "G 好", "F 一般"], "desc": "切工决定火彩与对称度" }
+      ],
+      "gradeNote": "依据钻石 4C 分级体系，以证书为准。",
+      "sellingPoints": [
+        "主石 4C 参数清晰标注，证书编号可在权威机构官网查询",
+        "培育钻石与天然钻石成分、硬度、光学性质相同，区别在于形成方式",
+        "少爪/精致镶嵌工艺，钻石露出面积大，光线进入更多",
+        "日常百搭款式，支持刻字或按指圈定制"
+      ],
+      "notices": [
+        { "title": "培育钻说明", "text": "培育钻石是实验室生长的真钻石，不是仿钻；与天然钻石价值体系不同。" },
+        { "title": "莫桑石说明", "text": "莫桑石（合成碳硅石）不是钻石，火彩更明显，硬度略低于钻石。" },
+        { "title": "实拍火彩", "text": "图片为实拍，火彩会随环境光源变化，实际以收到实物为准。" },
+        { "title": "定制与指圈", "text": "戒圈按指圈号制作，下单前请确认指圈；定制款售后按店铺规则执行。" }
+      ],
+      "care": [
+        { "icon": "water", "title": "避开水汽", "desc": "洗澡、游泳前摘下" },
+        { "icon": "chem", "title": "远离化学品", "desc": "香水、洗洁剂、护肤品" },
+        { "icon": "impact", "title": "避免磕碰", "desc": "做家务、健身时摘下" },
+        { "icon": "clean", "title": "温和清洁", "desc": "温水中性洗液软刷轻刷" },
+        { "icon": "store", "title": "单独收纳", "desc": "避免刮伤其他首饰" },
+        { "icon": "check", "title": "定期检查", "desc": "每半年检查爪镶是否松动" }
+      ]
+    },
+    "crystal": {
+      "id": "crystal",
+      "label": "水晶",
+      "icon": "🔮",
+      "en": "CRYSTAL",
+      "defaultTemplate": "template-v2",
+      "requiredHint": "水晶需如实标注天然/合成/熔炼及处理方式，严禁出现招财、转运、5A/8A 等违规描述。",
+      "coreSpecFields": [
+        ["beadSize", "珠径规格"],
+        ["variety", "水晶品种"],
+        ["originType", "材质属性"],
+        ["wristSize", "手围 / 链长"]
+      ],
+      "namingField": "variety",
+      "fields": [
+        { "key": "variety", "label": "品种（必填）", "type": "text", "required": true, "placeholder": "如 黄水晶、紫水晶、金发晶、粉晶、幽灵水晶" },
+        { "key": "crystalType", "label": "水晶类型", "type": "select", "options": ["净体型（白/黄/紫/茶晶等）", "包体型（发晶/钛晶/草莓晶/幽灵）", "雾感型（粉晶等）"] },
+        { "key": "originType", "label": "天然 / 合成", "type": "select", "options": ["天然", "合成水晶", "熔炼（人造水晶）"] },
+        { "key": "treatment", "label": "是否处理", "type": "select", "options": ["未处理", "热处理", "染色", "不清楚"] },
+        { "key": "beadSize", "label": "珠径（mm）", "type": "text", "placeholder": "如 8 mm（多规格写 8 / 10 mm）" },
+        { "key": "beadCount", "label": "颗数", "type": "text", "placeholder": "如 18 颗" },
+        { "key": "wristSize", "label": "手围 / 链长", "type": "text", "placeholder": "如 手围约 15 cm" },
+        { "key": "weight", "label": "总重", "type": "text", "placeholder": "如 约 18.5 g" },
+        { "key": "cord", "label": "穿绳方式", "type": "select_or_custom", "options": ["弹力绳", "钢丝线"], "placeholder": "其他穿绳方式" },
+        { "key": "accessory", "label": "配件材质", "type": "text", "placeholder": "如 S925 银 / 无配件" },
+        { "key": "qualityRate", "label": "优珠率（实测才填）", "type": "text", "placeholder": "如 本串 18 颗中 16 颗为净体或微瑕（89%），不达标可退换" }
+      ],
+      "grades": [
+        { "key": "clarity", "label": "净度", "options": ["净体", "微瑕", "小瑕", "明显瑕"], "desc": "自然光约 30 cm 肉眼逐颗判定" },
+        { "key": "inclusion", "label": "包体覆盖", "options": ["≥70%", "40-70%", "15-40%", "<15%"], "desc": "仅包体型水晶（发晶/幽灵等）适用" },
+        { "key": "uniformity", "label": "分布均匀度", "options": ["均匀", "较均匀", "集中一侧"], "desc": "包体或颜色分布情况" }
+      ],
+      "gradeNote": "品质档位由商家逐颗实测提供，不虚标无标准等级。",
+      "sellingPoints": [
+        "自然光实拍逐颗精选，净度与规格参数如实标注",
+        "优珠率透明公示，未达承诺标准支持退换",
+        "包体形态自然清晰，分布均匀有层次感",
+        "多规格珠径可选，支持按手围调整定制"
+      ],
+      "notices": [
+        { "title": "天然包体", "text": "天然水晶多少带有棉絮、冰裂等天然特征，属于正常自然现象。" },
+        { "title": "批次差异", "text": "天然矿物每串颜色深浅与纹理略有不同，一物一貌。" },
+        { "title": "实拍色差", "text": "自然光实拍，因不同屏幕显示参数不同可能存在轻微色差。" },
+        { "title": "手围定制", "text": "下单前请测量净手围，如需加减颗数或调整手围可联系客服。" }
+      ],
+      "care": [
+        { "icon": "impact", "title": "避免磕碰", "desc": "防硬物撞击与摔落" },
+        { "icon": "water", "title": "避免暴晒", "desc": "防有色水晶长时间日晒褪色" },
+        { "icon": "clean", "title": "清水清洁", "desc": "清水冲洗软布擦干，忌超声波" },
+        { "icon": "chem", "title": "远离酸碱", "desc": "避免接触香水与洗涤剂" },
+        { "icon": "store", "title": "单独存放", "desc": "装入软袋防相互摩擦" },
+        { "icon": "check", "title": "更换弹力绳", "desc": "建议半年至一年更换一次" }
+      ]
+    },
+    "pearl": {
+      "id": "pearl",
+      "label": "珍珠",
+      "icon": "🦪",
+      "en": "PEARL",
+      "defaultTemplate": "template-v2",
+      "requiredHint": "珍珠需按 GB/T 18781 标明淡水/海水、有核/无核，养殖珍珠不得写成“天然珍珠”。",
+      "coreSpecFields": [
+        ["beadSize", "珍珠珠径"],
+        ["waterType", "珍珠类别"],
+        ["accessory", "配件材质"],
+        ["length", "链长 / 手围"]
+      ],
+      "namingField": "waterType",
+      "fields": [
+        { "key": "waterType", "label": "淡水 / 海水（必填）", "type": "select", "required": true, "options": ["淡水养殖珍珠", "海水养殖珍珠"] },
+        { "key": "nucleated", "label": "有核 / 无核", "type": "select", "options": ["无核", "有核"] },
+        { "key": "variety", "label": "细分品种（可选）", "type": "select_or_custom", "options": ["", "Akoya 海水珠", "南洋白珠", "南洋金珠", "大溪地黑珠", "爱迪生淡水有核", "巴洛克 / 异形珠"], "placeholder": "其他品种" },
+        { "key": "beadSize", "label": "珠径（mm）", "type": "text", "placeholder": "如 7-8 mm" },
+        { "key": "length", "label": "链长 / 手围", "type": "text", "placeholder": "如 45 cm" },
+        { "key": "color", "label": "颜色（体色 + 伴色）", "type": "text", "placeholder": "如 白色体色，粉色伴色" },
+        { "key": "nacre", "label": "珠层厚度", "type": "text", "placeholder": "无核填“无核，全珍珠层”；有核填实测 mm" },
+        { "key": "treatment", "label": "处理方式", "type": "select_or_custom", "options": ["未说明 / 常规漂白", "天然色未染色", "漂白", "染色", "增光"], "placeholder": "其他处理说明" },
+        { "key": "stringing", "label": "穿线方式（材质+打结）", "type": "select_or_custom", "options": ["钢丝线，不打结", "真丝线，颗颗打结", "弹力线"], "placeholder": "如 真丝线，颗颗手工打结" },
+        { "key": "accessory", "label": "配件材质", "type": "select_or_custom", "options": ["S925 银", "S925 银镀金", "18K 金（Au750）"], "placeholder": "其他配件材质" },
+        { "key": "beadCount", "label": "颗数 / 总重", "type": "text", "placeholder": "如 52 颗 / 约 28 g" }
+      ],
+      "grades": [
+        { "key": "shape", "label": "形状", "options": ["正圆", "圆", "近圆", "椭圆", "异形/巴洛克"], "desc": "依据国标形状分级" },
+        { "key": "luster", "label": "光泽", "options": ["A 极强", "B 强", "C 中", "D 弱"], "desc": "反射影像清晰度与锐利度" },
+        { "key": "surface", "label": "光洁度", "options": ["A 无瑕", "B 微瑕", "C 小瑕", "D 瑕疵"], "desc": "表面生长纹与瑕疵比例" }
+      ],
+      "gradeNote": "依据 GB/T 18781《珍珠分级》标准标注。",
+      "sellingPoints": [
+        "精选养殖珍珠，光泽温润柔和，佩戴提亮肤色",
+        "颗颗手工打结工艺，断线不散珠且防珠间摩擦",
+        "无核珍珠整颗均为珍珠层，日常佩戴不易露核",
+        "自然光多角度实拍，真实还原体色与伴色"
+      ],
+      "notices": [
+        { "title": "有机宝石特性", "text": "珍珠为生物有机宝石，每颗形状、光泽与生长纹均存在细微差异。" },
+        { "title": "近圆说明", "text": "近圆并非正圆，转动观察时可看出略长一面，属正常分级特征。" },
+        { "title": "表皮光洁度", "text": "近距离细看可见少量天然生长纹或微瑕，正常社交距离佩戴自然美观。" },
+        { "title": "实拍色差", "text": "自然光实拍，不同光源与显示屏幕可能带来细微色差。" }
+      ],
+      "care": [
+        { "icon": "chem", "title": "最后佩戴", "desc": "化妆、喷香水后再戴，怕酸怕汗" },
+        { "icon": "clean", "title": "摘下擦拭", "desc": "用干净软布轻擦汗渍" },
+        { "icon": "water", "title": "忌水忌湿", "desc": "洗澡、游泳、蒸汽房前摘下" },
+        { "icon": "store", "title": "平放收纳", "desc": "平放绒袋单独存放，勿悬挂" },
+        { "icon": "impact", "title": "避免摩擦", "desc": "远离硬物与金属首饰刮花" },
+        { "icon": "check", "title": "定期换线", "desc": "常戴串链建议 1-2 年重穿线" }
+      ]
+    },
+    "gold": {
+      "id": "gold",
+      "label": "足金",
+      "icon": "🥇",
+      "en": "PURE GOLD",
+      "defaultTemplate": "template-v2",
+      "requiredHint": "足金核心是克重、纯度、计价方式写透明：禁写千足金/万足金/纯金，一口价也必须写清实际克重与折合克价，空心款须写明空心。",
+      "coreSpecFields": [
+        ["weight", "实际克重"],
+        ["purity", "黄金纯度"],
+        ["pricing", "计价方式"],
+        ["structure", "实心 / 空心"]
+      ],
+      "namingField": "purity",
+      "fields": [
+        { "key": "purity", "label": "材质纯度", "type": "select_or_custom", "options": ["足金（Au≥990‰）", "足金 999（Au999）"], "placeholder": "按国标规范填写足金" },
+        { "key": "craft", "label": "工艺", "type": "select_or_custom", "options": ["传统足金", "硬足金（3D / 5G / 5D）", "古法金"], "placeholder": "其他工艺直接输入" },
+        { "key": "structure", "label": "实心还是空心", "type": "select", "options": ["实心", "空心"] },
+        { "key": "pricing", "label": "计价方式（写清克价/工费）", "type": "text", "placeholder": "如 按克（工费 30 元/克）或 一口价（折合每克 780 元）" },
+        { "key": "style", "label": "款式", "type": "select_or_custom", "options": ["手镯", "项链", "手链", "戒指", "吊坠 / 转运珠", "耳饰"], "placeholder": "其他款式" },
+        { "key": "weight", "label": "实际克重（精确到 0.01 g）", "type": "text", "placeholder": "如 5.20 g（不要写“克重约”）" },
+        { "key": "size", "label": "尺寸规格", "type": "text", "placeholder": "如 内径 56 mm / 链长 45 cm / 戒圈 12 号" },
+        { "key": "stamp", "label": "印记", "type": "text", "placeholder": "如 足金 + 厂家代号" },
+        { "key": "inlay", "label": "珐琅 / 镶嵌说明（无则留空）", "type": "text", "placeholder": "写明材质及克重是否含镶嵌物" },
+        { "key": "recycle", "label": "回收 / 换新规则", "type": "text", "placeholder": "如 支持按当日回收金价换新，工费不退" }
+      ],
+      "grades": [
+        { "key": "purityG", "label": "纯度", "options": ["足金 ≥990‰", "K金", "镀金·包金"], "desc": "依据 GB 11887-2012 印记：足金 + 厂家代号" },
+        { "key": "craftG", "label": "工艺", "options": ["传统足金", "硬足金", "古法金"], "desc": "硬足金可做轻薄款，古法金多为实心哑光" },
+        { "key": "structureG", "label": "结构", "options": ["实心", "空心"], "desc": "空心款同体积更轻便" },
+        { "key": "pricingG", "label": "计价", "options": ["按克计价", "一口价"], "desc": "两种计价方式均如实标注实际克重" }
+      ],
+      "gradeNote": "依据 GB 11887-2012 贵金属纯度标准，克重与计价全透明。",
+      "sellingPoints": [
+        "足金材质纯度清晰，支持复检并标注规范厂家印记",
+        "实际克重与工费/折合克价全透明公示，消费明明白白",
+        "古法/硬足金精致工艺，光泽柔和细腻，日常百搭耐磨",
+        "支持按规则回收或以旧换新，售后清晰省心"
+      ],
+      "notices": [
+        { "title": "克重允差", "text": "按 QB/T 1690-2021 标准，实物克重与标称在国标允差内，超出部分多退少补。" },
+        { "title": "足金特性", "text": "传统足金质地相对偏软，佩戴时注意避免挤压磕碰，轻微变形可联系售后整形。" },
+        { "title": "回收与换新", "text": "具体回收/换新按店铺公示当日金价核算，工费及一口价工艺溢价不在回收范围。" },
+        { "title": "金价波动", "text": "按克计价款以下单当日实时金价为准，下单后价格随市场波动不补差。" }
+      ],
+      "care": [
+        { "icon": "impact", "title": "避免磕碰", "desc": "远离硬物挤压，防划伤变形" },
+        { "icon": "chem", "title": "远离汞与氯", "desc": "避开体温计、化妆品与含氯泳池" },
+        { "icon": "clean", "title": "软布擦拭", "desc": "温水轻洗后用干软布吸干水分" },
+        { "icon": "store", "title": "单独收纳", "desc": "独立首饰盒平放防压变形" },
+        { "icon": "water", "title": "硬金勿掰", "desc": "硬足金/空心款切勿反复掰折" },
+        { "icon": "check", "title": "检查搭扣", "desc": "定期查看 M 扣、弹簧扣是否牢固" }
+      ]
+    },
+    "kgold": {
+      "id": "kgold",
+      "label": "K金",
+      "icon": "✨",
+      "en": "KARAT GOLD",
+      "defaultTemplate": "template-v2",
+      "requiredHint": "K金必须写清 K 数与千分数（如 18K金 Au750）及实际金重；白色 K金不得叫“白金”；锆石不得写“钻”。",
+      "coreSpecFields": [
+        ["karat", "K金纯度"],
+        ["goldWeight", "实际金重"],
+        ["color", "金属颜色"],
+        ["size", "尺寸 / 镶嵌"]
+      ],
+      "namingField": "karat",
+      "fields": [
+        { "key": "karat", "label": "K 数与千分数（必填）", "type": "select", "required": true, "options": ["18K金（Au750）", "14K金（Au585）", "9K金（Au375）", "22K金（Au916）"] },
+        { "key": "color", "label": "金属颜色", "type": "select_or_custom", "options": ["黄色", "白色（白色 K金）", "玫瑰色", "双色"], "placeholder": "其他配色" },
+        { "key": "rhodium", "label": "表面处理（白色款填）", "type": "select", "options": ["原色未电镀", "表面镀铑", "不清楚"] },
+        { "key": "inlay", "label": "镶嵌情况", "type": "select_or_custom", "options": ["素金无镶嵌", "镶天然钻石", "镶培育钻石", "镶彩宝 / 珍珠"], "placeholder": "写明镶嵌石定名、克拉或规格" },
+        { "key": "goldWeight", "label": "实际金重（g）", "type": "text", "placeholder": "如 1.85 g（每个 SKU 写实际金重）" },
+        { "key": "size", "label": "尺寸规格", "type": "text", "placeholder": "如 链长 40+5 cm / 戒圈 10-16 号" },
+        { "key": "stamp", "label": "印记", "type": "text", "placeholder": "如 Au750 + 厂家代号" },
+        { "key": "serviceExtra", "label": "改圈 / 刻字 / 重镀服务", "type": "text", "placeholder": "如 支持免费刻字、白K支持重镀翻新" }
+      ],
+      "grades": [
+        { "key": "karatG", "label": "K 数", "options": ["9K (Au375)", "14K (Au585)", "18K (Au750)", "22K (Au916)"], "desc": "不同 K 数对应国标含金量千分数" },
+        { "key": "colorG", "label": "颜色", "options": ["黄色", "白色", "玫瑰色"], "desc": "同 K 数纯度相同，颜色来自合金配比" },
+        { "key": "surfaceG", "label": "表面", "options": ["原色", "镀铑"], "desc": "白色 K金镀铑后久戴可能微黄，可重镀翻新" },
+        { "key": "inlayG", "label": "镶嵌", "options": ["素金", "镶钻", "镶彩宝", "镶珍珠"], "desc": "镶嵌石按对应品类标准如实标注" }
+      ],
+      "gradeNote": "依据贵金属国标标注 K 数与千分数，实际金重透明呈现。",
+      "sellingPoints": [
+        "18K金（Au750）硬度适中，线条利落精致，适合日常叠戴",
+        "每个规格如实标注实际金重与印记，参数透明可查",
+        "多段可调节链长/精细工艺，贴合颈部与手腕曲线",
+        "支持店铺翻新清洁与白K重镀保养服务"
+      ],
+      "notices": [
+        { "title": "白K镀铑说明", "text": "白色 K金表面通常镀铑提亮，久戴摩擦后会微微泛黄，联系店铺重镀即可恢复亮白。" },
+        { "title": "金重允差", "text": "实物金重与标称在合理工艺允差范围内，不同圈号/长度金重略有差异。" },
+        { "title": "改圈与刻字", "text": "支持刻字/改圈的定制款工期与费用请以下单前客服确认为准。" },
+        { "title": "颜色差异", "text": "实拍呈现，因不同光线及屏幕显示差异，金属色调可能略有细微差别。" }
+      ],
+      "care": [
+        { "icon": "water", "title": "避水佩戴", "desc": "洗澡、游泳、泡温泉前摘下" },
+        { "icon": "chem", "title": "远离化学剂", "desc": "避开香水、漂白剂、护肤品" },
+        { "icon": "clean", "title": "软布轻擦", "desc": "佩戴后用细腻软布擦去油脂" },
+        { "icon": "store", "title": "单独存放", "desc": "独立格存放防首饰互刮" },
+        { "icon": "impact", "title": "避免拉扯", "desc": "细链睡觉运动时取下防勾断" },
+        { "icon": "check", "title": "定期检查", "desc": "检查爪镶和搭扣，白K可重镀" }
+      ]
+    },
+    "silver": {
+      "id": "silver",
+      "label": "银饰",
+      "icon": "🥈",
+      "en": "SILVER",
+      "defaultTemplate": "template-v2",
+      "requiredHint": "银饰禁写“纯银/千足银/S9999/不掉色银/验毒排湿”；苗银藏银需写实际纯度；电镀金色不得写成 18K金。",
+      "coreSpecFields": [
+        ["purity", "银饰纯度"],
+        ["weight", "实际克重"],
+        ["surface", "表面处理"],
+        ["size", "尺寸 / 可调"]
+      ],
+      "namingField": "purity",
+      "fields": [
+        { "key": "purity", "label": "实际纯度（必填）", "type": "select_or_custom", "options": ["足银（S990 / S999）", "925 银（S925）"], "placeholder": "如实填写国标纯度，勿写纯银/千足银" },
+        { "key": "surface", "label": "表面处理", "type": "select_or_custom", "options": ["银本色未电镀", "镀铑", "镀 18K 金色", "复古做旧"], "placeholder": "其他表面处理" },
+        { "key": "structure", "label": "实心还是空心", "type": "select", "options": ["实心", "空心"] },
+        { "key": "craft", "label": "工艺风格", "type": "text", "placeholder": "如 手工花丝 / 素圈抛光 / 泰银做旧风格" },
+        { "key": "weight", "label": "实际克重（g）", "type": "text", "placeholder": "如 21.0 g" },
+        { "key": "size", "label": "尺寸 / 可调方式", "type": "text", "placeholder": "如 内径 56 mm，走马圈可调 / 链长 45 cm" },
+        { "key": "accessory", "label": "配件材质（耳针/绳链）", "type": "text", "placeholder": "如 S925 银耳针 / 编织蜡绳" },
+        { "key": "stamp", "label": "印记", "type": "text", "placeholder": "如 S999 / S925" }
+      ],
+      "grades": [
+        { "key": "purityG", "label": "纯度", "options": ["足银 ≥990‰", "925 银", "银合金"], "desc": "依据国标标注实际含银量与印记" },
+        { "key": "surfaceG", "label": "表面", "options": ["银本色", "镀铑", "镀金色", "做旧"], "desc": "电镀层随长期佩戴会自然磨损" },
+        { "key": "structureG", "label": "结构", "options": ["实心", "空心"], "desc": "实心款质感更重、更耐日常变形" },
+        { "key": "safetyG", "label": "安全检测", "options": ["有害元素合格", "未检测"], "desc": "具备 GB 28480 检测报告方可标“合格”" }
+      ],
+      "gradeNote": "材质纯度与标题参数完全一致，不虚标合金或非国标名称。",
+      "sellingPoints": [
+        "足银 / S925 银规范纯度，印记清晰，材质与参数完全一致",
+        "实心厚壁/精致打磨工艺，佩戴顺滑舒适不刮肤",
+        "可调节开口/经典尺寸设计，贴合多种手腕与脖颈比例",
+        "随单附赠擦银布，日常发黄发暗轻轻一擦即亮"
+      ],
+      "notices": [
+        { "title": "银饰氧化说明", "text": "银遇空气中硫化物会自然氧化发黄或发黑，属正常化学特性，用擦银布擦拭即可光亮如新。" },
+        { "title": "足银偏软提示", "text": "足银质地较软，大力磕碰或挤压可能变形，可调开口款切勿频繁大力掰折。" },
+        { "title": "焊接工艺说明", "text": "花丝、镶嵌或配件连接处需要焊接工艺，焊点局部含银量可能略低于主体。" },
+        { "title": "电镀层磨损", "text": "镀铑或镀金色款随佩戴时间推移与摩擦，表层镀色会逐渐变淡露出银底。" }
+      ],
+      "care": [
+        { "icon": "water", "title": "忌温泉海水", "desc": "泡温泉、海水、洗澡前摘下" },
+        { "icon": "chem", "title": "远离化妆品", "desc": "避免直接喷洒香水与护肤品" },
+        { "icon": "impact", "title": "睡前摘下", "desc": "防止睡眠压迫或拉扯变形" },
+        { "icon": "store", "title": "密封收纳", "desc": "不戴时擦干装入密封袋防氧化" },
+        { "icon": "clean", "title": "擦银布轻擦", "desc": "发黄时轻擦即可，电镀款勿用洗银水" },
+        { "icon": "check", "title": "温和调节", "desc": "开口可调款请单次调好勿反复掰" }
+      ]
+    },
+    "hetian": {
+      "id": "hetian",
+      "label": "和田玉",
+      "icon": "🪷",
+      "en": "NEPHRITE JADE",
+      "defaultTemplate": "template-v2",
+      "requiredHint": "“和田玉”为矿物学定名不代表产地；无证据不写新疆料/籽料/羊脂玉；染皮浸蜡须写明；禁写养人/护体/升值。",
+      "coreSpecFields": [
+        ["colorType", "颜色品种"],
+        ["size", "规格尺寸"],
+        ["weight", "颗数 / 重量"],
+        ["treatment", "处理情况"]
+      ],
+      "namingField": "colorType",
+      "fields": [
+        { "key": "colorType", "label": "颜色品种（必填）", "type": "select_or_custom", "options": ["和田玉（白玉）", "和田玉（青白玉）", "和田玉（青玉）", "和田玉（碧玉）", "和田玉（墨玉）", "和田玉（黄玉 / 糖玉）", "和田玉（青花）"], "placeholder": "按 GB/T 38821 颜色分类" },
+        { "key": "occurrence", "label": "产状（有依据才填）", "type": "select", "options": ["", "山料", "籽料（有证书依据）", "山流水", "戈壁料", "不清楚"] },
+        { "key": "treatment", "label": "是否处理", "type": "select", "options": ["未处理", "浸蜡", "染色 / 染皮", "不清楚"] },
+        { "key": "size", "label": "款式与规格尺寸", "type": "text", "placeholder": "如 手串 10 mm × 14 颗，手围 16 cm / 手镯内径 56 mm" },
+        { "key": "weight", "label": "克重 / 颗数", "type": "text", "placeholder": "如 约 36.5 g" },
+        { "key": "origin", "label": "产地（无证明请留空）", "type": "text", "placeholder": "有可靠证明才填，无证明留空" },
+        { "key": "accessory", "label": "配饰 / 穿绳材质", "type": "text", "placeholder": "如 弹力绳 / 18K金隔片 / 无配饰" },
+        { "key": "shipMode", "label": "发货方式", "type": "select", "options": ["一物一拍（所见即所得）", "同款挑选发货"] }
+      ],
+      "grades": [
+        { "key": "oiliness", "label": "光泽油润", "options": ["常规", "优质", "精品", "收藏"], "desc": "自然光与打光观察玉质油润感" },
+        { "key": "purity", "label": "干净度", "options": ["常规", "优质", "精品", "收藏"], "desc": "石花、绵、黑点的分布与多少" },
+        { "key": "fineness", "label": "细度质地", "options": ["常规", "优质", "精品", "收藏"], "desc": "内部结构细腻致密程度" },
+        { "key": "colorG", "label": "颜色均匀", "options": ["常规", "优质", "精品", "收藏"], "desc": "色调纯正度与色泽均匀度" }
+      ],
+      "gradeNote": "品牌自有四档分级，四要素参考 GB/T 44914-2024《和田玉 分级》（有证书以证书为准）。",
+      "sellingPoints": [
+        "自然光多角度实拍呈现，直观展现玉质细度与油润光泽",
+        "颜色品种、规格尺寸与处理情况如实标注，拒绝模糊宣传",
+        "手工精抛打磨，佩戴温润贴肤，日常搭配简约耐看",
+        "支持按手围调整珠数或联系客服一对一选货"
+      ],
+      "notices": [
+        { "title": "天然玉石特征", "text": "天然和田玉内部可能带有少量石花、水线、棉絮或黑点，属于天然矿物形成特征。" },
+        { "title": "发货方式说明", "text": "一物一拍款实拍即发货；同款发货批次的纹理与色调存在细微个体差异。" },
+        { "title": "实拍光源说明", "text": "主图及细节图均为自然光实拍，打灯透光图会单独注明光源。" },
+        { "title": "圈口与手围", "text": "手串/手镯下单前请核对净手围或圈口尺寸，如需微调请联系客服。" }
+      ],
+      "care": [
+        { "icon": "impact", "title": "避免磕碰", "desc": "远离坚硬物体摔碰产生裂纹" },
+        { "icon": "chem", "title": "远离化学品", "desc": "避开香水、洗洁剂与酸碱液" },
+        { "icon": "clean", "title": "清水软布", "desc": "清水冲洗后用干净软布擦干" },
+        { "icon": "store", "title": "单独收纳", "desc": "不戴时放入软袋或首饰盒" },
+        { "icon": "water", "title": "避免高温暴晒", "desc": "勿长时间暴晒或靠近高温源" },
+        { "icon": "check", "title": "定期换绳", "desc": "手串弹力绳建议定期检查更换" }
+      ]
+    },
+    "jadeite": {
+      "id": "jadeite",
+      "label": "翡翠",
+      "icon": "🟢",
+      "en": "JADEITE",
+      "defaultTemplate": "template-v2",
+      "requiredHint": "翡翠必须写清天然（A货）还是处理（B/C/B+C）！无证书禁写 A货/保真，无依据禁写高冰/帝王绿/缅甸老坑，禁写辟邪养人升值。",
+      "coreSpecFields": [
+        ["naturalType", "天然 / 处理"],
+        ["zhongshui", "种水参考"],
+        ["size", "规格尺寸"],
+        ["inlayMetal", "镶嵌金属"]
+      ],
+      "namingField": "naturalType",
+      "fields": [
+        { "key": "naturalType", "label": "天然还是处理（必填）", "type": "select", "required": true, "options": ["翡翠（天然）", "翡翠（天然 · 附证书 A货）", "翡翠（处理 · B货漂白充填）", "翡翠（处理 · C货染色）", "翡翠（处理 · B+C）", "以证书为准"] },
+        { "key": "zhongshui", "label": "种水", "type": "select_or_custom", "options": ["玻璃种", "冰种", "糯冰种", "糯种", "豆种"], "placeholder": "需与实物及透光实拍相符" },
+        { "key": "color", "label": "颜色描述", "type": "text", "placeholder": "如 蓝水 / 飘绿花 / 晴水 / 无色" },
+        { "key": "size", "label": "款式与尺寸（长×宽×厚 / 圈口）", "type": "text", "placeholder": "如 戒面 10×8×4 mm / 手镯圈口 56 mm" },
+        { "key": "inlayMetal", "label": "镶嵌金属", "type": "text", "placeholder": "如 18K金（Au750）/ 无镶嵌" },
+        { "key": "sideStones", "label": "镶嵌辅石（无则留空）", "type": "text", "placeholder": "如 镶天然钻石 12 颗，总重约 0.12 ct" },
+        { "key": "weight", "label": "总重", "type": "text", "placeholder": "如 约 5.8 g" },
+        { "key": "lighting", "label": "实拍光源说明", "type": "select", "options": ["自然光实拍", "打灯透光实拍", "自然光 + 打灯对照"] },
+        { "key": "shipMode", "label": "发货方式", "type": "select", "options": ["一物一拍（实拍即发货）", "同款挑选发货"] }
+      ],
+      "grades": [
+        { "key": "treatG", "label": "天然/处理", "options": ["天然（A）", "漂白充填（B）", "染色（C）", "B+C"], "desc": "核心要素，严格与鉴定证书结论一致" },
+        { "key": "waterG", "label": "透明度", "options": ["透明", "亚透明", "半透明", "微透明", "不透明"], "desc": "对应透光实拍效果" },
+        { "key": "zhongG", "label": "质地(种)", "options": ["玻璃种", "冰种", "糯种", "豆种"], "desc": "内部矿物颗粒粗细程度" },
+        { "key": "colorG", "label": "颜色浓淡", "options": ["无色", "浅色", "中色", "浓色"], "desc": "自然光下实际色泽浓度" },
+        { "key": "clarityG", "label": "净度", "options": ["极纯净", "纯净", "较纯净", "尚纯净", "不纯净"], "desc": "石纹、棉絮、黑点等内部特征" }
+      ],
+      "gradeNote": "分级维度参考 GB/T 23885-2009，本品档位以鉴定证书与实拍为准。",
+      "sellingPoints": [
+        "自然光真实实拍，明确标注光源，拒绝过度滤镜调色",
+        "天然与处理状态首位透明公示，附权威鉴定证书支持复检",
+        "戒面/手镯三维尺寸实测标注，佩戴比例清晰可见",
+        "一物一拍所见即所得，细节石纹与种水坦诚展示"
+      ],
+      "notices": [
+        { "title": "光源说明", "text": "页面图片均注明自然光实拍或打灯实拍，不同光线及屏幕下色调略有视觉差异。" },
+        { "title": "天然特征", "text": "天然翡翠可能存在细微石纹、棉絮或色根，属地质自然形成特征，非质量瑕疵。" },
+        { "title": "一物一拍", "text": "一物一拍商品实拍即所发货品；同款随机发商品已如实说明个体差异。" },
+        { "title": "圈口与改圈", "text": "手镯/戒指下单前请仔细测量手围与指圈，改圈范围与工期请咨询客服。" }
+      ],
+      "care": [
+        { "icon": "impact", "title": "避免磕碰", "desc": "远离硬物撞击与高处跌落" },
+        { "icon": "water", "title": "避高温水汽", "desc": "洗澡、蒸桑拿、运动时摘下" },
+        { "icon": "chem", "title": "远离化学品", "desc": "避开香水、洗洁精与油烟" },
+        { "icon": "clean", "title": "清水软布", "desc": "清水冲洗后用干软布轻拭" },
+        { "icon": "store", "title": "单独收纳", "desc": "独立绒袋存放防刮碰" },
+        { "icon": "check", "title": "检查镶口", "desc": "镶嵌款定期检查爪镶是否松动" }
+      ]
+    },
+    "turquoise": {
+      "id": "turquoise",
+      "label": "绿松石",
+      "icon": "💠",
+      "en": "TURQUOISE",
+      "defaultTemplate": "template-v2",
+      "requiredHint": "绿松石必须如实写明处理情况（未经处理 / 浸胶过蜡 / 注胶 / 染色 / 再造）！注胶染色再造禁写原矿/天然，禁写越盘越蓝/辟邪升值。",
+      "coreSpecFields": [
+        ["treatment", "处理情况"],
+        ["beadSize", "珠径规格"],
+        ["wristSize", "颗数 / 手围"],
+        ["weight", "总重 / 配件"]
+      ],
+      "namingField": "treatment",
+      "fields": [
+        { "key": "treatment", "label": "处理情况（必填）", "type": "select", "required": true, "options": ["绿松石（未经处理）", "绿松石（浸胶 / 过蜡）", "绿松石（处理 · 注胶）", "绿松石（处理 · 染色）", "再造绿松石（压制）", "以证书为准"] },
+        { "key": "color", "label": "颜色", "type": "select", "options": ["天蓝", "湖蓝", "蓝绿", "绿", "黄绿"] },
+        { "key": "porcelain", "label": "瓷度（质地）", "type": "select", "options": ["高瓷", "中瓷", "低瓷"] },
+        { "key": "matrix", "label": "铁线情况", "type": "select", "options": ["几乎无铁线", "少量铁线", "明显铁线"] },
+        { "key": "beadSize", "label": "珠径（mm）", "type": "text", "placeholder": "如 4-5 mm / 8 mm" },
+        { "key": "wristSize", "label": "颗数与手围", "type": "text", "placeholder": "如 约 108 颗，手围 16 cm" },
+        { "key": "weight", "label": "总重（g）", "type": "text", "placeholder": "如 约 22.0 g" },
+        { "key": "accessory", "label": "配珠 / 配件材质", "type": "text", "placeholder": "如 18K金隔片、蜜蜡配珠" },
+        { "key": "origin", "label": "产地（无证明请留空）", "type": "text", "placeholder": "有可靠证明才填，无证明留空" }
+      ],
+      "grades": [
+        { "key": "treatG", "label": "处理方式", "options": ["未经处理", "浸胶·过蜡", "注胶", "染色", "再造"], "desc": "最核心要素，与证书结论严格一致" },
+        { "key": "colorG", "label": "颜色", "options": ["天蓝", "湖蓝", "蓝绿", "绿", "黄绿"], "desc": "自然光实拍，不后期调色" },
+        { "key": "porcelainG", "label": "瓷度", "options": ["高瓷", "中瓷", "低瓷"], "desc": "瓷度反映结构致密与光泽感" },
+        { "key": "matrixG", "label": "铁线", "options": ["几乎无", "少量", "明显"], "desc": "铁线与白脑位置以实拍图为准" }
+      ],
+      "gradeNote": "分级要素参考 GB/T 36169-2018《绿松石 分级》，处理情况如实披露。",
+      "sellingPoints": [
+        "优化处理状态首位坦诚披露，拒绝模糊混淆“原矿”概念",
+        "自然光原色实拍，真实展示绿松石瓷度、色泽与铁线纹理",
+        "珠径、颗数、手围与总重实测标注，配珠材质透明清晰",
+        "多圈/单圈百搭比例，支持按手围定制调整"
+      ],
+      "notices": [
+        { "title": "个体纹理差异", "text": "每颗绿松石天然纹理、铁线走向与深浅均独一无二，同款挑选发货与主图存在细微差异。" },
+        { "title": "天然特征说明", "text": "天然绿松石表面的铁线、微小白脑属地质原生特征，非破损瑕疵。" },
+        { "title": "实拍色差", "text": "自然光实拍不调色，不同手机/电脑屏幕显示参数差异可能带来轻微色差。" },
+        { "title": "手围调整", "text": "下单前请测量净手围，如需增减颗数或更换配件可联系客服。" }
+      ],
+      "care": [
+        { "icon": "water", "title": "沾水前摘下", "desc": "洗澡、游泳、运动出汗时摘下" },
+        { "icon": "chem", "title": "远离油污化学", "desc": "避开油污、香水、洗洁精防变色" },
+        { "icon": "impact", "title": "防磕碰挤压", "desc": "绿松石硬度不高，避免摔碰" },
+        { "icon": "clean", "title": "避免暴晒高温", "desc": "防高温暴晒导致失水褪色" },
+        { "icon": "store", "title": "单独收纳", "desc": "装入软袋单独放置防划伤" },
+        { "icon": "check", "title": "检查绳扣", "desc": "定期检查弹力绳与配件扣件" }
+      ]
+    },
+    "bodhi": {
+      "id": "bodhi",
+      "label": "菩提核桃",
+      "icon": "📿",
+      "en": "BODHI & WALNUT",
+      "defaultTemplate": "template-v2",
+      "requiredHint": "菩提须写清品种+植物来源（非菩提树果实），处理与状态须如实标注；严禁招财/辟邪/保平安/瓣数功效/秒红/免盘/鸡母珠。",
+      "coreSpecFields": [
+        ["variety", "品种来源"],
+        ["size", "实测规格"],
+        ["treatment", "处理情况"],
+        ["playStatus", "当前状态"]
+      ],
+      "namingField": "variety",
+      "fields": [
+        { "key": "variety", "label": "品种 + 植物来源（必填）", "type": "select_or_custom", "options": ["金刚菩提（杜英属果核）", "星月菩提（黄藤种子）", "凤眼菩提（鼠李科枣属果核）", "菩提根 / 白玉菩提（贝叶棕种子）", "文玩核桃（狮子头）", "文玩核桃（官帽）", "文玩核桃（公子帽 / 鸡心）"], "placeholder": "写明具体品种与植物来源" },
+        { "key": "treatment", "label": "处理情况", "type": "select_or_custom", "options": ["原色原籽未处理", "上色 / 蒸煮", "油泡 / 抛光", "核桃：打药 / 喷砂 / 修型", "不清楚"], "placeholder": "如实说明处理工艺" },
+        { "key": "playStatus", "label": "当前状态", "type": "select", "options": ["白茬未盘", "机刷清理", "已盘玩"] },
+        { "key": "size", "label": "规格尺寸（菩提写珠径×颗数；核桃写边/肚/高）", "type": "text", "placeholder": "如 10 mm × 108 颗 / 核桃边 42 肚 40 高 38 mm" },
+        { "key": "featureDetail", "label": "品相特征（瓣数/桩型/纹路/皮色 或 核桃瑕疵清单）", "type": "text", "placeholder": "如 5 瓣 矮桩 爆肉 红皮 / 无黄尖、无阴皮、无裂、无修型" },
+        { "key": "weight", "label": "克重 / 手围", "type": "text", "placeholder": "如 手围 16 cm / 每只约 24 g" },
+        { "key": "origin", "label": "产地（有依据才填）", "type": "text", "placeholder": "无可靠依据请留空" },
+        { "key": "accessory", "label": "配饰材质（无则留空）", "type": "text", "placeholder": "如 椰壳隔片 / S925 银配珠" },
+        { "key": "shipMode", "label": "发货方式", "type": "select", "options": ["一物一图（实拍即发）", "同款随机精选"] }
+      ],
+      "grades": [
+        { "key": "petalsG", "label": "瓣数(数量)", "options": ["4 瓣", "5 瓣", "6 瓣", "7 瓣", "8 瓣"], "desc": "按实际数出标注，只写数量不写寓意" },
+        { "key": "shapeG", "label": "桩型", "options": ["高桩", "圆桩", "矮桩", "飞碟桩", "元宝/药片"], "desc": "挑选先看桩型纹路与皮质密度" },
+        { "key": "textureG", "label": "纹路", "options": ["柴纹", "肉纹", "爆肉"], "desc": "自然果实纹路深浅与饱满度" },
+        { "key": "skinG", "label": "皮色", "options": ["黄皮", "红皮", "顺白"], "desc": "原籽自然皮色" },
+        { "key": "treatG", "label": "处理", "options": ["原色原籽", "上色/蒸煮", "油泡/抛光", "打药/修型"], "desc": "如实标注是否经过人工处理" }
+      ],
+      "gradeNote": "天然植物果实无国标分级，以上均为实测品相与处理状态，实拍为准。",
+      "sellingPoints": [
+        "标明植物品种来源与原籽处理状态，坦诚展示白茬细节",
+        "逐颗实测尺寸与桩型纹路，同串配对均匀整齐",
+        "多角度自然光特写呈现，黄尖/裂/色差等品相绝不隐瞒",
+        "支持一物一图所见即所得，到手即可净手盘玩"
+      ],
+      "notices": [
+        { "title": "天然植物果实", "text": "菩提子与文玩核桃为天然植物果实，每颗纹路、色泽、大小存在自然个体差异。" },
+        { "title": "盘玩变色规律", "text": "上手盘玩颜色随汗液氧化逐步加深，过渡期深浅不匀属正常现象，效果因人而异。" },
+        { "title": "原籽真材说明", "text": "本品如实标注处理方式；泡药上色往往颜色异常鲜艳，滚筒过度机刷会磨平原生纹路。" },
+        { "title": "尺寸测量说明", "text": "珠径与核桃边/肚/高均为卡尺人工实测，可能存在 ±0.3 mm 细微误差。" }
+      ],
+      "care": [
+        { "icon": "water", "title": "少碰水防裂", "desc": "忌泡水，沾水及时擦干阴干" },
+        { "icon": "chem", "title": "远离化学液", "desc": "避开香水、肥皂与洗涤剂" },
+        { "icon": "impact", "title": "避风避暴晒", "desc": "防高温暴晒与空调直吹开裂" },
+        { "icon": "clean", "title": "净手勤刷", "desc": "前期戴棉手套净手盘，多刷少油" },
+        { "icon": "store", "title": "密封静置", "desc": "不盘时放入密封袋避风存放" },
+        { "icon": "check", "title": "不上油泡药", "desc": "保持自然盘玩节奏，忌涂抹化学油" }
+      ]
+    }
+  },
+  "complianceRules": [
+    { "id": "multi-size", "categories": ["diamond", "crystal", "pearl", "gold", "kgold", "silver", "hetian", "jadeite", "turquoise", "bodhi"], "severity": "error", "pattern": "多尺寸可选|规格可选|尺寸随机", "message": "禁止写“多尺寸可选/规格可选”而不写实际数值，请按 SKU 写具体克重、克拉或珠径。" },
+    { "id": "superlative", "categories": ["diamond", "crystal", "pearl", "gold", "kgold", "silver", "hetian", "jadeite", "turquoise", "bodhi"], "severity": "warn", "pattern": "媲美一线|专柜同款|一模一样|万里挑一|1%\\s*严选|顶级绝版|全网最", "message": "避免使用无出处对比或绝对化用语（如“媲美专柜”“万里挑一”），请改为客观实测参数。" },
+    { "id": "origin-proof", "categories": ["diamond", "crystal", "pearl"], "severity": "warn", "pattern": "日本\\s*Akoya|爱媛珍珠|南非真钻|巴西天然", "message": "提及具体产地需具备产地证明，无证明请删除产地描述。" },
+    { "id": "moissanite-name", "categories": ["diamond", "kgold"], "severity": "error", "pattern": "莫桑钻|莫桑钻石", "message": "违规写法：不得称“莫桑钻/莫桑钻石”，必须规范定名为“莫桑石”或“合成碳硅石”。" },
+    { "id": "lab-diamond-preserve", "categories": ["diamond"], "severity": "error", "pattern": "同样保值|一样保值|保值增值", "message": "培育钻石不得宣传“同样保值”，可写理化性质相同，不谈保值。" },
+    { "id": "visual-carat", "categories": ["diamond"], "severity": "error", "pattern": "一克拉效果|视觉\\s*1\\s*克拉|显大一克拉", "message": "禁止使用“一克拉效果/视觉 1 克拉”，请写实际主石克拉和总钻重。" },
+    { "id": "crystal-magic", "categories": ["crystal", "hetian", "jadeite", "turquoise", "bodhi"], "severity": "error", "pattern": "招财|转运|辟邪|旺夫|防小人|化煞|开运|纳福|保平安|治病|助眠|功效|疗效|养人|护体|挡灾|促进血液循环", "message": "抖音严禁珠宝文玩宣称招财、转运、辟邪、养人、保平安、疗效等功效或寓意，请删改。" },
+    { "id": "crystal-5a", "categories": ["crystal", "diamond"], "severity": "error", "pattern": "[56789]A\\s*级|S\\s*级", "message": "禁止对水晶或合成宝石使用无国家标准的 5A/8A/S 级，请改用净度四档与优珠率实际数字。" },
+    { "id": "pearl-shell", "categories": ["pearl"], "severity": "error", "pattern": "施家珍珠|海贝珠|贝珠珍珠", "message": "违规写法：贝壳珠/仿珍珠不得称作“珍珠”，请规范定名为“贝壳珠”或“仿珍珠”。" },
+    { "id": "pearl-compare", "categories": ["pearl"], "severity": "warn", "pattern": "媲美海水|不输海水|平替海水", "message": "淡水珠不得写“媲美海水/不输海水”，请直接写本品国标六要素档位。" },
+    { "id": "pearl-gold-clasp", "categories": ["pearl"], "severity": "warn", "pattern": "S925.*金扣|银镀金.*金扣", "message": "S925 银镀金配件请规范写明“S925 银镀金”，不要简写为“金扣”。" },
+    { "id": "gold-purity-ban", "categories": ["gold"], "severity": "error", "pattern": "千足金|万足金|纯金", "message": "国标 GB 11887 禁用“千足金/万足金/纯金”作纯度命名，请统一改写为“足金（Au≥990‰）”。" },
+    { "id": "gold-invest-ban", "categories": ["gold", "hetian", "jadeite", "turquoise"], "severity": "error", "pattern": "投资保值|稳赚|传家保值|价格翻倍|5G\\s*永不变形|保值升值|收藏升值|必然升值", "message": "禁止宣传投资保值、稳赚、升值或永不变形等绝对化承诺，请删去。" },
+    { "id": "gold-approx-weight", "categories": ["gold"], "severity": "warn", "pattern": "克重约|约\\s*\\d+(\\.\\d+)?\\s*g", "message": "足金（尤其一口价款）请避免写“克重约”，应按 SKU 写明实际克重及折合每克价格。" },
+    { "id": "kgold-white-ban", "categories": ["kgold"], "severity": "error", "pattern": "白金|18K\\s*不褪色|永不过敏|锆石钻", "message": "白色 K金不得写成“白金”（白金指铂金），请写“白色 18K金（Au750）”；禁写不褪色/永不过敏；锆石不得叫钻。" },
+    { "id": "silver-purity-ban", "categories": ["silver"], "severity": "error", "pattern": "纯银|千足银|万足银|S9999|包银|不掉色银|永不过敏|验毒|排湿|排毒", "message": "银饰禁写“纯银/千足银/S9999/包银/不掉色银/永不过敏/验毒排湿”，请写国标“足银（S990）”或“925 银（S925）”。" },
+    { "id": "hetian-origin-ban", "categories": ["hetian"], "severity": "warn", "pattern": "新疆料|和田料|羊脂玉|羊脂级", "message": "无可靠证明或国标证书依据时，不得随意宣称“新疆料/和田料/羊脂玉/羊脂级”。" },
+    { "id": "jadeite-hype-ban", "categories": ["jadeite"], "severity": "warn", "pattern": "缅甸老坑|帝王绿|满绿|高冰|保真", "message": "无证书与实拍依据不得随意写“缅甸老坑/帝王绿/满绿/高冰/保真”；无证书也不得单写“A货”。" },
+    { "id": "turquoise-hype-ban", "categories": ["turquoise"], "severity": "error", "pattern": "越盘越蓝|十堰原矿|竹山高瓷", "message": "绿松石禁写“越盘越蓝”；无证明不得宣称“十堰原矿/竹山高瓷”；注胶/染色/再造不得称原矿天然。" },
+    { "id": "bodhi-ban", "categories": ["bodhi"], "severity": "error", "pattern": "菩提树的果实|免盘|秒红|已包浆|鸡母珠|限量新种|毕业级", "message": "菩提禁写“菩提树的果实/免盘/秒红/已包浆/限量新种/毕业级”；鸡母珠有剧毒禁止销售；相思豆须写明海红豆。" },
+    { "id": "no-cert-mention", "categories": ["diamond", "crystal", "pearl", "gold", "kgold", "silver", "hetian", "jadeite", "turquoise", "bodhi"], "severity": "error", "requireNoCert": true, "pattern": "国检|附证书|权威鉴定|一物一证|鉴定证书|A货", "message": "当前未上传/填写证书，页面文案中不得出现“国检/附证书/鉴定证书/A货”等需证书背书的字样。" }
+  ]
+}
