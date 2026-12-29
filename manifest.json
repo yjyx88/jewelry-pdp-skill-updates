@@ -1,33 +1,34 @@
 {
-  "bundle_version": "2.3.2",
+  "bundle_version": "2.3.3",
   "min_shell_version": "2.2.0",
   "released_at": "2026-12-29",
   "changelog": [
-    "彻底修复总显示未连接豆包问题：--open 默认原子进入后台守候并在弹开浏览器前先点亮绿灯心跳，旧对话和新对话均可0.35秒无感直出",
-    "打开页面立即首轮检测连接状态不延迟"
+    "修复点生图后状态灯误跳未连接/监听未开启的3态状态机bug(待命->全速生图中->完成)",
+    "新增内置Bug诊断与一键反馈机制(自动记录全链路事件与前端JS报错+顶部一键复制诊断报告)",
+    "明确非珠宝测试品也不中途反问直接出图"
   ],
   "skill_download_url": "https://yjyx88.github.io/jewelry-pdp-skill-updates/releases/jewelry-pdp-generator-latest.skill",
-  "skill_sha256": "1a6dbaf79145e2fd740de020e49bb3aee7b74e7a6e2830f9c6b33ed28efe1793",
+  "skill_sha256": "01fa9afcf3c15866e0e69685ca2c388be1ae13b430b76a01d6a4fb3ed6416fc4",
   "files": {
     "doubao-studio.html": {
-      "path": "releases/2.3.2/doubao-studio.html",
-      "size": 119019,
-      "sha256": "d8529ae9064eb69626bdeea3fa0a1da7c2e968f83ab3084ae8adb1bd026df39b"
+      "path": "releases/2.3.3/doubao-studio.html",
+      "size": 126860,
+      "sha256": "5525e64338a3d0ef7655a9abd21430a263054783aafa4d64fb6de0b69a6c652a"
     },
     "mobile-camera.html": {
-      "path": "releases/2.3.2/mobile-camera.html",
+      "path": "releases/2.3.3/mobile-camera.html",
       "size": 6879,
       "sha256": "f98d0c9081092f94086f35aa8c59e1b1852215d44a3c4ea66669e4067b6828c1"
     },
     "jewelry-rules.json": {
-      "path": "releases/2.3.2/jewelry-rules.json",
+      "path": "releases/2.3.3/jewelry-rules.json",
       "size": 50225,
       "sha256": "59b394908ccd2afc0c5f0d8a3498c6663f4956c42b7e88a06bd90bc53b8c9421"
     },
     "prompts.json": {
-      "path": "releases/2.3.2/prompts.json",
+      "path": "releases/2.3.3/prompts.json",
       "size": 4767,
-      "sha256": "519cb7d6499077bc22ee4a23d5d36d256af6337a0eb97262e38c15debee7cc65"
+      "sha256": "6be402d809594d3bc92642bea20a8f3759129c3928708b25b09269af30674abe"
     }
   }
 }
