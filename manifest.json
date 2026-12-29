@@ -1,33 +1,32 @@
 {
-  "bundle_version": "2.3.5",
+  "bundle_version": "2.3.6",
   "min_shell_version": "2.2.0",
   "released_at": "2026-12-29",
   "changelog": [
-    "点击生成后立刻在屏幕正中弹出实时生图进度大窗(大号百分比/动态进度条/分阶段勾选/已出炉素材缩略图实时预览/支持收起边看边等)",
-    "异常或25秒停滞时弹窗内直接提供一键切回豆包工作"
+    "修复右侧详情页画布被flex布局裁切成600px方格导致无法向下滚动查看完整详情页的CSS样式bug"
   ],
   "skill_download_url": "https://yjyx88.github.io/jewelry-pdp-skill-updates/releases/jewelry-pdp-generator-latest.skill",
-  "skill_sha256": "49cfca1488c42f7de4bd6df3c6458b4694816ab845eb54e8d9c7ddd9d4c1ed6c",
+  "skill_sha256": "67584f40eec936193868802b7880f39c66b5e0d7002624a6f34bc939049ad6f1",
   "files": {
     "doubao-studio.html": {
-      "path": "releases/2.3.5/doubao-studio.html",
-      "size": 139311,
-      "sha256": "1066fb4f940824c543bd3e73b9485c7837efa85d4e3648041e504054dec7399d"
+      "path": "releases/2.3.6/doubao-studio.html",
+      "size": 139382,
+      "sha256": "123e6a8ad096c7feece552368bb49dd6987f9d715cde36e3e39199a2a71961d2"
     },
     "mobile-camera.html": {
-      "path": "releases/2.3.5/mobile-camera.html",
+      "path": "releases/2.3.6/mobile-camera.html",
       "size": 6879,
       "sha256": "f98d0c9081092f94086f35aa8c59e1b1852215d44a3c4ea66669e4067b6828c1"
     },
     "jewelry-rules.json": {
-      "path": "releases/2.3.5/jewelry-rules.json",
+      "path": "releases/2.3.6/jewelry-rules.json",
       "size": 50225,
       "sha256": "59b394908ccd2afc0c5f0d8a3498c6663f4956c42b7e88a06bd90bc53b8c9421"
     },
     "prompts.json": {
-      "path": "releases/2.3.5/prompts.json",
+      "path": "releases/2.3.6/prompts.json",
       "size": 4767,
-      "sha256": "4d18c80649e9fbfbdd4078f9f960ff880c8f709290c05906853088e17958feb3"
+      "sha256": "93e863bcd96699b0d8e10c474bb2042058c3c8a5e4c377c2fee736ea3309656b"
     }
   }
 }
