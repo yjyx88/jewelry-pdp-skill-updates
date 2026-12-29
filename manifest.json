@@ -1,33 +1,37 @@
 {
-  "bundle_version": "2.2.2",
-  "min_shell_version": "2.2.2",
+  "bundle_version": "2.3.0",
+  "min_shell_version": "2.2.0",
   "released_at": "2026-12-29",
   "changelog": [
-    "修复重装覆盖目录后手机回传照片报 No such file or directory 的问题",
-    "默认改用持久化工作目录并每次上传自动重建目录"
+    "升级4套高定多底色美学主题(极简冷奢/黑金东方/东方玉韵/法式柔光)彻底告别单一米色底",
+    "移出画布内所有黑底候选条改用外置右侧选图抽屉保证100%纯净一体感",
+    "新增拍图后生成选项弹窗(自由选模块与张数)",
+    "新增实时百分比进度条与边出图边上墙",
+    "内嵌页面豆包对话改稿框与实时语音边说边改",
+    "支持无感心跳直连免切窗口"
   ],
   "skill_download_url": "https://yjyx88.github.io/jewelry-pdp-skill-updates/releases/jewelry-pdp-generator-latest.skill",
-  "skill_sha256": "886de2c7fa9ecd174b7743046d629cdc017a568195f05756eaadd7abd81eb487",
+  "skill_sha256": "2eca6015beeb6f9a957a513a9f121de46a0b99eac496d7b2c1a1d16797c90bf3",
   "files": {
     "doubao-studio.html": {
-      "path": "releases/2.2.2/doubao-studio.html",
-      "size": 69659,
-      "sha256": "6357ad2733ee1385960e79858c8c92316b8f3e80d63f68fb8f705bf37f07aa57"
+      "path": "releases/2.3.0/doubao-studio.html",
+      "size": 116648,
+      "sha256": "c1bf7613be6a8a19fc124defb9de687c4e1e76113759ff3410243fff20f4d739"
     },
     "mobile-camera.html": {
-      "path": "releases/2.2.2/mobile-camera.html",
+      "path": "releases/2.3.0/mobile-camera.html",
       "size": 6879,
       "sha256": "f98d0c9081092f94086f35aa8c59e1b1852215d44a3c4ea66669e4067b6828c1"
     },
     "jewelry-rules.json": {
-      "path": "releases/2.2.2/jewelry-rules.json",
+      "path": "releases/2.3.0/jewelry-rules.json",
       "size": 50225,
       "sha256": "59b394908ccd2afc0c5f0d8a3498c6663f4956c42b7e88a06bd90bc53b8c9421"
     },
     "prompts.json": {
-      "path": "releases/2.2.2/prompts.json",
+      "path": "releases/2.3.0/prompts.json",
       "size": 4767,
-      "sha256": "ecf06155908c0d2ac61d33eeedc5906916cd2eeb3bd77b11e89d9f37f069f187"
+      "sha256": "125305e5d1e4d741bd32699ff6c2a39d670e69c8dce2346a6f1c7dc73a5de142"
     }
   }
 }
