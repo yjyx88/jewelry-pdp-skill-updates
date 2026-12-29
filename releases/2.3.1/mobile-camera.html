@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>扫码拍珠宝实拍图 · 回传工作台</title>
+<style>
+:root{--bg:#f6f1e8;--card:#fff;--ink:#221e19;--mu:#6e655a;--acc:#9a6b32;--ok:#248050;--ln:#e5dfd4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px}
+.card{width:100%;max-width:420px;background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:26px 22px;text-align:center;box-shadow:0 12px 36px rgba(34,30,25,.08)}
+.pill{display:inline-block;padding:4px 12px;border-radius:99px;background:rgba(154,107,50,.12);color:var(--acc);font-size:13px;font-weight:700;margin-bottom:10px}
+h1{margin:0 0 6px;font-size:21px}
+p.sub{margin:0 0 20px;font-size:13px;color:var(--mu);line-height:1.6}
+.preview-box{width:100%;min-height:240px;border:2px dashed #d6cebe;border-radius:14px;background:#faf7f1;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;margin-bottom:18px;padding:10px;cursor:pointer}
+.preview-box img{max-width:100%;max-height:320px;object-fit:contain;border-radius:10px}
+.cam-icon{font-size:44px;margin-bottom:8px}
+.btn{width:100%;border:0;border-radius:12px;padding:14px 18px;font-size:16px;font-weight:700;cursor:pointer;margin-bottom:10px}
+.btn-primary{background:var(--ink);color:#fff}
+.btn-ok{background:var(--ok);color:#fff}
+.btn-ghost{background:#f2ece2;color:var(--ink)}
+.btn:disabled{opacity:.5}
+.status{font-size:14px;min-height:22px;margin-top:6px;line-height:1.5}
+.status.ok{color:var(--ok);font-weight:700}
+.status.err{color:#c93b32}
+input[type=file]{display:none}
+</style>
+</head>
+<body>
+<div class="card">
+  <span id="catPill" class="pill">珠宝实拍回传</span>
+  <h1>拍一张商品实拍图</h1>
+  <p class="sub">尽量在自然光下拍清商品主体，拍完点确认，1 秒自动传回电脑工作台。</p>
+
+  <div id="previewBox" class="preview-box">
+    <div class="cam-icon">📷</div>
+    <div style="font-weight:700;font-size:15px">点击直接打开手机相机拍照</div>
+    <div style="font-size:12px;color:#7a7064;margin-top:4px">也可以从手机相册选一张清晰实拍图</div>
+  </div>
+
+  <input id="camInput" type="file" accept="image/*" capture="environment">
+  <input id="albumInput" type="file" accept="image/*">
+
+  <div id="stepPick">
+    <button id="takePhotoBtn" type="button" class="btn btn-primary">📷 立即打开相机拍照</button>
+    <button id="pickAlbumBtn" type="button" class="btn btn-ghost">🖼️ 从手机相册选择</button>
+  </div>
+
+  <div id="stepConfirm" style="display:none">
+    <button id="sendBtn" type="button" class="btn btn-ok">✓ 确认图片，回传到电脑</button>
+    <button id="retakeBtn" type="button" class="btn btn-ghost">重新拍一张</button>
+  </div>
+
+  <div id="statusMsg" class="status"></div>
+</div>
+
+<script>
+(function () {
+  var CAT_MAP = {
+    diamond: '💎 钻石', crystal: '🔮 水晶', pearl: '🦪 珍珠', gold: '🥇 足金', kgold: '✨ K金',
+    silver: '🥈 银饰', hetian: '🪷 和田玉', jadeite: '🟢 翡翠', turquoise: '💠 绿松石', bodhi: '📿 菩提核桃'
+  };
+  var qs = new URLSearchParams(location.search);
+  var session = qs.get('s') || '';
+  var cat = qs.get('cat') || 'diamond';
+  document.getElementById('catPill').textContent = '当前类目：' + (CAT_MAP[cat] || cat);
+
+  var camInput = document.getElementById('camInput');
+  var albumInput = document.getElementById('albumInput');
+  var previewBox = document.getElementById('previewBox');
+  var stepPick = document.getElementById('stepPick');
+  var stepConfirm = document.getElementById('stepConfirm');
+  var sendBtn = document.getElementById('sendBtn');
+  var statusMsg = document.getElementById('statusMsg');
+  var compressedDataUrl = '';
+
+  function compress(file) {
+    return new Promise(function (resolve, reject) {
+      var r = new FileReader();
+      r.onerror = reject;
+      r.onload = function () {
+        var img = new Image();
+        img.onerror = function () { resolve(r.result); };
+        img.onload = function () {
+          var maxW = 1600, w = img.naturalWidth, h = img.naturalHeight;
+          var sc = w > maxW ? maxW / w : 1;
+          var c = document.createElement('canvas');
+          c.width = Math.round(w * sc); c.height = Math.round(h * sc);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          resolve(c.toDataURL('image/jpeg', 0.9));
+        };
+        img.src = r.result;
+      };
+      r.readAsDataURL(file);
+    });
+  }
+
+  async function onPick(file) {
+    if (!file) return;
+    statusMsg.className = 'status';
+    statusMsg.textContent = '正在优化照片清晰度…';
+    compressedDataUrl = await compress(file);
+    previewBox.innerHTML = '<img src="' + compressedDataUrl + '" alt="商品预览">';
+    stepPick.style.display = 'none';
+    stepConfirm.style.display = 'block';
+    statusMsg.textContent = '请检查商品是否清晰完整，确认后点击绿色按钮回传';
+  }
+
+  document.getElementById('takePhotoBtn').onclick = function () { camInput.click(); };
+  document.getElementById('pickAlbumBtn').onclick = function () { albumInput.click(); };
+  previewBox.onclick = function () { if (!compressedDataUrl) camInput.click(); };
+  camInput.onchange = function () { onPick(camInput.files[0]); camInput.value = ''; };
+  albumInput.onchange = function () { onPick(albumInput.files[0]); albumInput.value = ''; };
+
+  document.getElementById('retakeBtn').onclick = function () {
+    compressedDataUrl = '';
+    stepConfirm.style.display = 'none';
+    stepPick.style.display = 'block';
+    statusMsg.textContent = '';
+    camInput.click();
+  };
+
+  sendBtn.onclick = async function () {
+    if (!compressedDataUrl) return;
+    sendBtn.disabled = true;
+    sendBtn.textContent = '回传中…';
+    try {
+      var res = await fetch('/api/mobile/upload', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ session: session, category: cat, image_data_url: compressedDataUrl })
+      });
+      var data = await res.json();
+      if (!data.ok) throw new Error(data.error || '回传失败');
+      statusMsg.className = 'status ok';
+      statusMsg.textContent = '✅ 已回传到电脑工作台！请回到电脑确认并点「一键生成」';
+      sendBtn.textContent = '✓ 已回传（可重拍替换）';
+    } catch (e) {
+      statusMsg.className = 'status err';
+      statusMsg.textContent = '回传失败：' + e.message;
+      sendBtn.textContent = '重试回传';
+    } finally {
+      sendBtn.disabled = false;
+    }
+  };
+})();
+</script>
+</body>
+</html>
