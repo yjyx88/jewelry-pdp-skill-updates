@@ -1,0 +1,2407 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>豆包珠宝商详工作台 · 高颜值多风格 · 无感出全套</title>
+<style>
+:root{
+  --ui-bg:#f2efe9;--ui-panel:#fff;--ui-ink:#221e19;--ui-mu:#6e655a;--ui-ln:#e4ded4;
+  --ui-acc:#9a6b32;--ui-acc-bg:rgba(154,107,50,.1);--ui-err:#c93b32;--ui-ok:#258052;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--ui-bg);color:var(--ui-ink);font-family:'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif;font-size:13px}
+button,input,select,textarea{font-family:inherit;font-size:13px;color:var(--ui-ink)}
+
+/* Header */
+.update-bar{display:none;background:#1e1a16;color:#f6ebd6;padding:8px 18px;font-size:12px;align-items:center;justify-content:space-between;gap:12px}
+.update-bar a,.update-bar button{background:#d4a853;color:#1b150d;border:0;border-radius:7px;padding:4px 12px;font-weight:700;cursor:pointer;text-decoration:none;font-size:12px}
+
+.studio-header{height:58px;background:#fff;border-bottom:1px solid var(--ui-ln);padding:0 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:30}
+.hd-left{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:15.5px;display:flex;align-items:center;gap:7px}
+.logo-dot{width:9px;height:9px;border-radius:50%;background:var(--ui-acc)}
+.shop-pill{background:var(--ui-acc-bg);color:var(--ui-acc);border:1px solid rgba(154,107,50,.28);border-radius:99px;padding:4px 11px;font-weight:600;cursor:pointer;font-size:12px}
+.agent-pill{border-radius:99px;padding:4px 10px;font-size:11px;font-weight:700;display:inline-flex;align-items:center;gap:5px}
+.agent-pill.on{background:#eaf7ef;color:#1d7a46;border:1px solid #b5e2c7}
+.agent-pill.working{background:#fdf3df;color:#925d15;border:1px solid #ecc98a}
+.agent-pill.off{background:#f7f4ee;color:#8a7f70;border:1px solid var(--ui-ln)}
+.pulse-dot{width:7px;height:7px;border-radius:50%;background:#1fa85c;box-shadow:0 0 0 0 rgba(31,168,92,.5);animation:pulse 1.8s infinite}
+.agent-pill.working .pulse-dot{background:#d48c20;box-shadow:0 0 0 0 rgba(212,140,32,.55)}
+.agent-pill.off .pulse-dot{background:#b8aa97;animation:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(31,168,92,.55)}70%{box-shadow:0 0 0 7px rgba(31,168,92,0)}100%{box-shadow:0 0 0 0 rgba(31,168,92,0)}}
+.ver-pill{background:#f3efe7;color:#5c5347;border:1px solid var(--ui-ln);border-radius:99px;padding:3px 10px;font-size:11px;cursor:pointer;font-weight:600}
+.ver-pill:hover{border-color:var(--ui-acc);color:var(--ui-acc)}
+
+.hd-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.btn{border:1px solid var(--ui-ln);background:#fff;color:var(--ui-ink);border-radius:9px;padding:7px 12px;cursor:pointer;font-weight:600;white-space:nowrap;transition:all .14s}
+.btn:hover{border-color:#c6bba8;background:#faf8f4}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-primary{background:#221e19;border-color:#221e19;color:#fff}
+.btn-primary:hover{background:#383129}
+.btn-accent{background:var(--ui-acc);border-color:var(--ui-acc);color:#fff}
+.btn-accent:hover{background:#845926}
+.btn-sm{padding:4px 9px;font-size:11.5px;border-radius:7px}
+
+/* Workspace Layout: Left Fixed Control + Chat Dock | Right Pure Cohesive Canvas */
+.workspace{display:grid;grid-template-columns:420px 1fr;height:calc(100vh - 58px);overflow:hidden}
+.left-pane{background:#fff;border-right:1px solid var(--ui-ln);display:flex;flex-direction:column;height:100%;overflow:hidden}
+.left-scroll{flex:1;overflow-y:auto;padding:14px 16px 18px;display:flex;flex-direction:column;gap:12px}
+.right-pane{background:#e7e3dc;overflow-y:auto;display:flex;flex-direction:column;align-items:center;padding:16px 24px 72px;position:relative}
+
+.step-card{border:1px solid var(--ui-ln);border-radius:14px;padding:13px 14px;background:#fff}
+.step-hd{font-size:13.5px;font-weight:800;margin:0 0 9px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.step-num{display:inline-flex;width:19px;height:19px;border-radius:50%;background:#221e19;color:#fff;font-size:11px;align-items:center;justify-content:center;margin-right:6px}
+
+/* 10 Categories Grid */
+.cat-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.cat-tab{border:1.5px solid var(--ui-ln);background:#faf8f4;border-radius:9px;padding:7px 2px;cursor:pointer;text-align:center;font-weight:700;font-size:12px;white-space:nowrap}
+.cat-tab:hover{border-color:#c6b8a0}
+.cat-tab.on{background:#221e19;border-color:#221e19;color:#f7efe1}
+
+/* QR Camera Box */
+.qr-stage{text-align:center;background:#faf7f1;border:1.5px dashed #d8ccb8;border-radius:12px;padding:14px 12px}
+.qr-img-wrap{width:170px;height:170px;margin:0 auto 9px;background:#fff;border-radius:12px;padding:8px;border:1px solid var(--ui-ln);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(34,30,25,.05)}
+.qr-img-wrap img{width:100%;height:100%;display:block}
+.qr-title{font-size:14px;font-weight:700;margin-bottom:3px}
+.qr-desc{font-size:11.5px;color:var(--ui-mu);line-height:1.55}
+.local-pick-link{margin-top:8px;display:inline-block;color:var(--ui-acc);cursor:pointer;font-weight:600;font-size:12px;text-decoration:underline}
+
+/* Photo Confirmation Card */
+.confirm-card{display:none;text-align:center}
+.confirm-photo-box{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--ui-ln);background:#faf7f1;margin-bottom:10px}
+.confirm-photo-box img{width:100%;max-height:190px;object-fit:contain;display:block;margin:0 auto}
+.photo-tag{position:absolute;top:7px;left:7px;background:rgba(34,30,25,.82);color:#f7ebd6;font-size:11px;padding:2px 8px;border-radius:99px;font-weight:600}
+.gen-btn{width:100%;padding:12px 14px;font-size:14px;border-radius:11px;background:linear-gradient(135deg,#221e19,#473a2b);color:#f7ebd6;border:0;font-weight:800;cursor:pointer;box-shadow:0 7px 18px rgba(34,30,25,.18);margin-bottom:7px}
+.gen-btn:hover{filter:brightness(1.06)}
+.gen-btn:disabled{opacity:.55;cursor:not-allowed}
+
+/* Rich Percentage Progress Card */
+.progress-card{display:none;border:1.5px solid #e4cfa9;background:linear-gradient(180deg,#fffaf0,#ffffff);border-radius:13px;padding:12px 13px}
+.progress-card.show{display:block}
+.progress-card.done{border-color:#a9dec0;background:linear-gradient(180deg,#eefaf3,#ffffff)}
+.progress-card.fallback{border-color:#f0c48b;background:#fff8ee}
+.prog-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
+.prog-title{font-size:13px;font-weight:800;color:#221e19}
+.prog-pct{font-size:23px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--ui-acc);line-height:1}
+.progress-card.done .prog-pct{color:var(--ui-ok)}
+.prog-bar-track{height:8px;background:rgba(154,107,50,.16);border-radius:99px;overflow:hidden;margin-bottom:8px}
+.prog-bar-fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#9a6b32,#d6a354,#9a6b32);background-size:200% 100%;transition:width .35s;animation:shimmer 1.8s linear infinite}
+.progress-card.done .prog-bar-fill{background:#258052;animation:none}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.prog-detail{font-size:11.5px;color:#5c4a2e;margin-bottom:8px;line-height:1.5;background:rgba(154,107,50,.08);padding:6px 9px;border-radius:7px}
+.progress-card.done .prog-detail{background:#e4f5ec;color:#1b663f}
+.stage-list{display:flex;flex-direction:column;gap:4px}
+.stage-row{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:5px 8px;border-radius:7px;font-size:11.5px;border:1px solid transparent}
+.stage-row.pending{color:#9a9082;background:#faf8f4}
+.stage-row.active{color:#221e19;background:#fdf3e0;border-color:#e8cca0;font-weight:700}
+.stage-row.done{color:#1f6e45;background:#eef9f2;border-color:#c6ebd5}
+.stage-left{display:flex;align-items:center;gap:6px}
+.stage-ico{width:16px;height:16px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0}
+.stage-row.pending .stage-ico{background:#eae4d9;color:#8c8173}
+.stage-row.active .stage-ico{background:#9a6b32;color:#fff}
+.stage-row.done .stage-ico{background:#258052;color:#fff}
+
+/* Left Module Outline */
+.outline-list{display:flex;flex-direction:column;gap:4px}
+.outline-item{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:5px 8px;background:#faf8f4;border:1px solid #e5dfd4;border-radius:8px;font-size:12px;cursor:grab}
+.outline-item.hidden-blk{opacity:.45}
+.outline-item button{border:1px solid #dcd5c9;background:#fff;border-radius:5px;padding:2px 6px;font-size:11px;cursor:pointer}
+.add-mod-row{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+
+/* Bottom Fixed In-Page Doubao Chat & Voice Dock */
+.chat-dock{border-top:1px solid var(--ui-ln);background:#faf8f4;display:flex;flex-direction:column;flex-shrink:0}
+.chat-dock-hd{padding:8px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ece6dc;background:#fff}
+.chat-dock-title{font-size:12.5px;font-weight:800;display:flex;align-items:center;gap:6px}
+.chat-badge{font-size:10px;padding:2px 7px;border-radius:99px;background:#eaf7ef;color:#1d7a46;font-weight:700}
+.chat-badge.off{background:#f5f2eb;color:#8a7f70}
+.chat-history{max-height:132px;overflow-y:auto;padding:8px 12px;display:flex;flex-direction:column;gap:7px;font-size:12px}
+.chat-msg{max-width:92%;padding:6px 10px;border-radius:10px;line-height:1.5;word-break:break-word}
+.chat-msg.ai{align-self:flex-start;background:#fff;border:1px solid #e5dfd4;color:#2b2722;border-bottom-left-radius:3px}
+.chat-msg.user{align-self:flex-end;background:#221e19;color:#f7ebd6;border-bottom-right-radius:3px}
+.chat-msg.sys{align-self:center;font-size:11px;color:#7a7064;padding:1px 6px}
+.chat-quick-row{padding:5px 10px 0;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+.chat-quick-row::-webkit-scrollbar{display:none}
+.q-chip{flex-shrink:0;border:1px solid #ded5c5;background:#fff;border-radius:99px;padding:3px 8px;font-size:11px;color:#5c5347;cursor:pointer;white-space:nowrap}
+.q-chip:hover{border-color:var(--ui-acc);color:var(--ui-acc);background:#fffaf2}
+.voice-live-bar{display:none;padding:5px 12px;background:#fff3f2;border-top:1px solid #f4c8c5;font-size:11.5px;color:#a82a22;align-items:center;justify-content:space-between;gap:8px}
+.voice-live-bar.show{display:flex}
+.chat-input-wrap{padding:7px 10px 10px;display:flex;gap:6px;align-items:flex-end}
+.chat-voice-btn{height:36px;padding:0 10px;border-radius:9px;border:1.5px solid #dcd3c4;background:#fff;color:#221e19;font-weight:700;cursor:pointer;flex-shrink:0;display:inline-flex;align-items:center;gap:4px}
+.chat-voice-btn:hover{border-color:var(--ui-acc);color:var(--ui-acc)}
+.chat-voice-btn.listening{background:#c93b32;border-color:#c93b32;color:#fff;animation:voicePulse 1.3s infinite}
+@keyframes voicePulse{0%{box-shadow:0 0 0 0 rgba(201,59,50,.48)}70%{box-shadow:0 0 0 8px rgba(201,59,50,0)}100%{box-shadow:0 0 0 0 rgba(201,59,50,0)}}
+.chat-input{flex:1;border:1.5px solid #dcd3c4;border-radius:9px;padding:7px 10px;background:#fff;resize:none;outline:none;font-size:12.5px;line-height:1.4;min-height:36px;max-height:72px}
+.chat-input:focus{border-color:var(--ui-acc)}
+.chat-send{height:36px;padding:0 13px;border-radius:9px;border:0;background:#221e19;color:#f7ebd6;font-weight:700;cursor:pointer;flex-shrink:0}
+.chat-send:hover{background:#3a3228}
+
+/* Right Floating Progress Strip */
+.canvas-prog-strip{display:none;width:100%;max-width:750px;background:#221e19;color:#f7ebd6;border-radius:12px;padding:10px 14px;margin-bottom:10px;box-shadow:0 8px 24px rgba(34,30,25,.2);cursor:pointer}
+.canvas-prog-strip.show{display:flex;align-items:center;gap:14px}
+
+/* Center Live Generation Progress Modal */
+.gen-prog-modal{background:#fff;border-radius:22px;width:540px;max-width:100%;box-shadow:0 30px 90px rgba(18,15,12,.42);overflow:hidden;animation:gmIn .2s ease}
+@keyframes gmIn{from{opacity:0;transform:scale(.95) translateY(10px)}to{opacity:1;transform:none}}
+.gm-hd{padding:22px 24px 18px;background:linear-gradient(135deg,#1d1915,#3a2f22);color:#f7ebd6;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.gm-hd.done{background:linear-gradient(135deg,#175836,#258052)}
+.gm-hd.warn{background:linear-gradient(135deg,#7d470d,#b26c1d)}
+.gm-hd-title{font-size:17px;font-weight:800;margin:0 0 4px}
+.gm-hd-sub{font-size:12px;color:rgba(247,235,214,.82);margin:0}
+.gm-pct-badge{font-size:36px;font-weight:900;font-variant-numeric:tabular-nums;color:#f3ca78;line-height:1;letter-spacing:-1px}
+.gm-hd.done .gm-pct-badge{color:#fff}
+.gm-body{padding:20px 24px;display:flex;flex-direction:column;gap:14px}
+.gm-bar-track{height:12px;background:#efeae0;border-radius:99px;overflow:hidden}
+.gm-bar-fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#9a6b32,#e0b05c,#9a6b32);background-size:200% 100%;transition:width .4s cubic-bezier(.22,1,.36,1);animation:shimmer 1.6s linear infinite}
+.gm-bar-fill.done{background:#258052;animation:none}
+.gm-msg-box{background:#faf7f1;border:1px solid #e9e0d0;border-radius:11px;padding:10px 13px;font-size:12.5px;color:#4a3c28;line-height:1.6}
+.gm-preview-strip{display:none;flex-direction:column;gap:7px}
+.gm-preview-strip.show{display:flex}
+.gm-preview-thumbs{display:flex;gap:7px;overflow-x:auto;padding-bottom:2px}
+.gm-preview-thumbs img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--ui-ln);flex-shrink:0}
+.gm-ft{padding:14px 24px 18px;border-top:1px solid var(--ui-ln);background:#faf8f4;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.canvas-prog-strip .cp-pct{font-size:18px;font-weight:900;color:#f0c36d;font-variant-numeric:tabular-nums;min-width:48px}
+.canvas-prog-strip .cp-mid{flex:1;min-width:0}
+.canvas-prog-strip .cp-txt{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:5px}
+.canvas-prog-strip .cp-bar{height:5px;background:rgba(255,255,255,.16);border-radius:99px;overflow:hidden}
+.canvas-prog-strip .cp-fill{height:100%;background:#f0c36d;border-radius:99px;transition:width .35s}
+
+/* Compliance & Preview Toolbar (with 4-Theme Aesthetic Switcher!) */
+.compliance-box{width:100%;max-width:750px;border-radius:10px;padding:8px 14px;margin-bottom:10px;font-size:12px;line-height:1.5}
+.compliance-ok{background:#edf7f1;border:1px solid #b9e2cb;color:var(--ui-ok)}
+.compliance-alert{background:#fff4f3;border:1px solid #f5c2be;color:var(--ui-err)}
+
+.preview-bar{width:100%;max-width:750px;display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px;flex-wrap:wrap}
+.theme-seg{display:inline-flex;background:#fff;border:1px solid var(--ui-ln);border-radius:9px;padding:2px;gap:2px;flex-wrap:wrap}
+.theme-seg button{border:0;background:transparent;padding:4px 9px;border-radius:7px;cursor:pointer;font-size:11.5px;font-weight:700;color:#5c5347;display:inline-flex;align-items:center;gap:4px}
+.theme-seg button.on{background:#221e19;color:#f7ebd6}
+.t-dot{width:8px;height:8px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.18)}
+.zoom-seg{display:inline-flex;background:#fff;border:1px solid var(--ui-ln);border-radius:8px;padding:2px}
+.zoom-seg button{border:0;background:transparent;padding:4px 9px;border-radius:6px;cursor:pointer;font-size:11.5px}
+.zoom-seg button.on{background:#221e19;color:#fff}
+
+.preview-stage{transform-origin:top center;transition:transform .15s;box-shadow:0 16px 52px rgba(24,20,16,.2);background:#fff;overflow:hidden}
+
+/* Hover Drag & Drop Toolbar (Never Inside Export!) */
+.mod-block{position:relative;transition:outline .12s,opacity .15s}
+.mod-block.dragging{opacity:.42}
+.mod-block.drag-over{box-shadow:0 -4px 0 0 #9a6b32}
+.mod-block.selected-blk{outline:2px solid rgba(154,107,50,.9);outline-offset:-2px}
+.mod-toolbar{position:absolute;top:10px;right:10px;z-index:25;display:none;gap:4px;align-items:center;background:rgba(24,20,17,.88);backdrop-filter:blur(6px);padding:4px 6px;border-radius:9px;box-shadow:0 5px 16px rgba(0,0,0,.28)}
+.mod-block:hover > .mod-toolbar,.mod-block.selected-blk > .mod-toolbar{display:flex}
+.mod-block:hover{outline:1.5px dashed rgba(154,107,50,.55);outline-offset:-1px}
+.mod-toolbar button,.mod-toolbar span.drag-handle{border:0;background:rgba(255,255,255,.12);color:#fff;font-size:11px;padding:3px 7px;border-radius:6px;cursor:pointer;line-height:1.4;white-space:nowrap}
+.mod-toolbar span.drag-handle{cursor:grab;background:rgba(212,168,83,.28);color:#f8dfa5;font-weight:700}
+.mod-toolbar button.pick-btn{background:#d4a54f;color:#1b150d;font-weight:800}
+.mod-toolbar button.pick-btn:hover{background:#e5b762}
+.mod-toolbar button:hover{background:rgba(255,255,255,.26)}
+.mod-toolbar button.danger:hover{background:#c93b32}
+.exporting .mod-toolbar{display:none!important}
+.exporting .mod-block{outline:none!important;box-shadow:none!important}
+
+/* ============================================================================
+   750px MARKET-GRADE MULTI-SURFACE JEWELRY PDP TEMPLATES (4 Aesthetic Themes!)
+   All selectors start with #pdpPage so exportHtml() bundles them automatically.
+   ============================================================================ */
+#pdpPage{
+  width:750px;margin:0 auto;font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
+  /* Default: Cold Luxury (极简冷奢风 — Diamond / K-Gold / Silver) */
+  --bg:#ffffff;--surf-a:#f5f6f9;--surf-b:#ffffff;--surf-white:#ffffff;
+  --surf-dark:#141923;--dark-ink:#f5f7fb;--dark-mu:#a7b1c2;--dark-ln:rgba(255,255,255,.14);--dark-acc:#dfc184;
+  --hero-bg:#ffffff;--hero-grad:rgba(255,255,255,0.96);--hero-ink:#161920;--hero-mu:#5d6574;
+  --ink:#1b1e26;--mu:#687080;--ln:rgba(27,30,38,.11);--acc:#8f7245;
+  --card-bg:#ffffff;--card-bd:rgba(27,30,38,.08);--card-sh:0 8px 28px rgba(20,25,35,.05);
+  background:var(--bg);color:var(--ink);
+}
+#pdpPage[data-theme="black_gold"]{
+  /* 黑金东方高定风 — Pure Gold (老铺黄金 / 古法金美学) */
+  --bg:#f6f0e4;--surf-a:#f6f0e4;--surf-b:#fbf8f2;--surf-white:#ffffff;
+  --surf-dark:#171411;--dark-ink:#f6ebd5;--dark-mu:#b6a68d;--dark-ln:rgba(218,179,104,.22);--dark-acc:#ddb668;
+  --hero-bg:#15120f;--hero-grad:rgba(21,18,15,0.96);--hero-ink:#f7ebd4;--hero-mu:#c7b493;
+  --ink:#241e18;--mu:#736655;--ln:rgba(36,30,24,.13);--acc:#9e7331;
+  --card-bg:#fffdf9;--card-bd:rgba(158,115,49,.22);--card-sh:0 10px 28px rgba(36,28,18,.07);
+}
+#pdpPage[data-theme="jade_zen"]{
+  /* 东方雅致玉韵风 — Jadeite / Hetian / Turquoise / Bodhi (潮宏基/高端翡翠美学) */
+  --bg:#f8f6f0;--surf-a:#efece3;--surf-b:#faf9f5;--surf-white:#ffffff;
+  --surf-dark:#1b2924;--dark-ink:#eef3ef;--dark-mu:#a7bab2;--dark-ln:rgba(205,187,145,.2);--dark-acc:#d2be8f;
+  --hero-bg:#f7f5ef;--hero-grad:rgba(247,245,239,0.96);--hero-ink:#1e2622;--hero-mu:#64706a;
+  --ink:#232a26;--mu:#6c756f;--ln:rgba(35,42,38,.12);--acc:#5c7565;
+  --card-bg:#fdfcf9;--card-bd:rgba(92,117,101,.16);--card-sh:0 8px 26px rgba(27,41,36,.05);
+}
+#pdpPage[data-theme="french_silk"]{
+  /* 法式柔光丝绒风 — Pearl / Crystal */
+  --bg:#faf7f3;--surf-a:#f3ece3;--surf-b:#ffffff;--surf-white:#ffffff;
+  --surf-dark:#2b231f;--dark-ink:#f8efe5;--dark-mu:#c2b0a0;--dark-ln:rgba(230,198,154,.2);--dark-acc:#e2c08a;
+  --hero-bg:#faf7f3;--hero-grad:rgba(250,247,243,0.96);--hero-ink:#2c231e;--hero-mu:#7c6d63;
+  --ink:#2e2520;--mu:#7c6f66;--ln:rgba(46,37,32,.11);--acc:#9a734b;
+  --card-bg:#ffffff;--card-bd:rgba(154,115,75,.15);--card-sh:0 8px 26px rgba(46,37,32,.05);
+}
+
+/* Alternating Section Surfaces */
+#pdpPage .surf-a{background:var(--surf-a);color:var(--ink)}
+#pdpPage .surf-b{background:var(--surf-b);color:var(--ink)}
+#pdpPage .surf-white{background:var(--surf-white);color:var(--ink)}
+#pdpPage .surf-dark{background:var(--surf-dark);color:var(--dark-ink)}
+#pdpPage .surf-dark .h,#pdpPage .surf-dark b{color:var(--dark-ink)}
+#pdpPage .surf-dark .h small,#pdpPage .surf-dark .note,#pdpPage .surf-dark .row em,#pdpPage .surf-dark .opts span{color:var(--dark-mu)}
+#pdpPage .surf-dark .opts span.on{color:var(--dark-acc);border-color:var(--dark-acc)}
+#pdpPage .surf-dark .row{border-bottom-color:var(--dark-ln)}
+#pdpPage .surf-dark .h::after{background:var(--dark-acc)}
+#pdpPage .surf-dark .cap{color:var(--dark-mu)}
+
+/* Hero Section — 100% Pure, Zero Occlusion, Smooth Bottom Editorial Gradient */
+#pdpPage .hero{position:relative;display:block;min-height:460px;background:var(--hero-bg);color:var(--hero-ink)}
+#pdpPage .hero > img{width:750px;display:block;cursor:pointer}
+#pdpPage .hero .t{position:absolute;left:0;right:0;bottom:0;text-align:center;padding:74px 44px 36px;background:linear-gradient(transparent 0%,var(--hero-grad) 58%,var(--hero-bg) 100%)}
+#pdpPage .hero.layout-split .t{position:static;padding:34px 44px 36px;background:var(--hero-bg)}
+#pdpPage .hero .br{font-size:13px;letter-spacing:8px;color:var(--hero-mu);text-transform:uppercase}
+#pdpPage .hero h1{margin:12px 0 0;font-family:'Noto Serif SC','Songti SC',serif;font-size:40px;font-weight:700;letter-spacing:3px;color:var(--hero-ink)}
+#pdpPage .hero p{margin:12px 0 0;font-size:16.5px;letter-spacing:2.5px;color:var(--hero-mu)}
+
+/* General Section Rhythm */
+#pdpPage .sec{padding:52px 52px;display:flex;flex-direction:column;gap:22px}
+#pdpPage .sec.tight{padding-top:38px;padding-bottom:40px}
+#pdpPage .sec.full{padding-left:0;padding-right:0}
+#pdpPage .sec.full .h,#pdpPage .sec.full .cap{padding-left:44px;padding-right:44px}
+#pdpPage .sec.layout-inset{padding-left:52px;padding-right:52px}
+#pdpPage .sec.layout-inset .photo,#pdpPage .sec.layout-inset .multi-grid img{border-radius:10px}
+
+/* Editorial Serif Header with Fine Accent Rule */
+#pdpPage .h{text-align:center;font-family:'Noto Serif SC','Songti SC',serif;font-size:29px;font-weight:700;letter-spacing:5px;margin:0;position:relative;padding-bottom:14px}
+#pdpPage .h small{display:block;margin-top:6px;font-family:sans-serif;font-size:11.5px;letter-spacing:4.5px;color:var(--mu);font-weight:400;text-transform:uppercase}
+#pdpPage .h::after{content:'';display:block;width:36px;height:2px;background:var(--acc);margin:14px auto 0;opacity:.75}
+#pdpPage .lead{margin:0;text-align:center;font-size:17px;line-height:1.95;color:var(--mu)}
+
+/* Elevated Core Specs Card */
+#pdpPage .specs-card{background:var(--card-bg);border:1px solid var(--card-bd);border-radius:14px;box-shadow:var(--card-sh);overflow:hidden}
+#pdpPage .specs{display:grid}
+#pdpPage .specs > div{padding:24px 10px 22px;text-align:center;border-left:1px solid var(--ln)}
+#pdpPage .specs > div:first-child{border-left:0}
+#pdpPage .specs b{display:block;font-family:'Noto Serif SC',serif;font-size:23px;color:var(--ink)}
+#pdpPage .specs span{display:block;margin-top:6px;font-size:12.5px;letter-spacing:2px;color:var(--mu)}
+
+/* Quality Grading Rows (on Dark Focal Surface!) */
+#pdpPage .row{display:grid;grid-template-columns:92px 1fr;row-gap:6px;padding:16px 0;border-bottom:1px solid var(--ln)}
+#pdpPage .row > b{font-size:16.5px;font-weight:600}
+#pdpPage .row em{grid-column:2;font-style:normal;font-size:13px;color:var(--mu)}
+#pdpPage .opts{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#pdpPage .opts span{font-size:15.5px;color:var(--mu);padding-bottom:4px;border-bottom:2px solid transparent}
+#pdpPage .opts span.on{color:var(--ink);font-weight:700;border-color:var(--acc)}
+
+/* Multi-Image Showcase Grid */
+#pdpPage .multi-grid{display:grid;gap:4px}
+#pdpPage .multi-grid.cnt-1{grid-template-columns:1fr}
+#pdpPage .multi-grid.cnt-2{grid-template-columns:1fr 1fr}
+#pdpPage .multi-grid.cnt-3{grid-template-columns:1fr 1fr}
+#pdpPage .multi-grid.cnt-3 img:first-child{grid-column:1 / -1}
+#pdpPage .multi-grid.cnt-4{grid-template-columns:1fr 1fr}
+#pdpPage .multi-grid img{width:100%;display:block;object-fit:cover;cursor:pointer}
+#pdpPage .sec.layout-inset .multi-grid{gap:10px}
+#pdpPage .photo{width:100%;display:block;cursor:pointer}
+#pdpPage .duo{display:grid;grid-template-columns:1fr 1fr;gap:0}
+#pdpPage .duo.layout-gap{gap:14px;padding:0 44px}
+#pdpPage .duo.layout-gap img{border-radius:8px}
+#pdpPage .duo.layout-stack{grid-template-columns:1fr;gap:14px}
+#pdpPage .duo img{width:100%;display:block;cursor:pointer}
+#pdpPage .cap{margin:-6px 0 0;text-align:center;font-size:14px;letter-spacing:2px;color:var(--mu)}
+
+/* Notices / Params Table / Care / Service */
+#pdpPage .lines{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#pdpPage .lines.layout-single{grid-template-columns:1fr}
+#pdpPage .lines > div{padding:18px 20px;background:var(--card-bg);border:1px solid var(--card-bd);border-radius:11px;font-size:14.5px;line-height:1.75;color:var(--mu)}
+#pdpPage .lines b{display:block;color:var(--ink);font-size:16.5px;margin-bottom:5px}
+#pdpPage table{width:100%;border-collapse:collapse;font-size:15.5px;background:var(--card-bg);border:1px solid var(--card-bd);border-radius:12px;overflow:hidden}
+#pdpPage th{text-align:left;font-weight:500;color:var(--mu);padding:15px 20px;border-bottom:1px solid var(--ln);width:170px}
+#pdpPage td{text-align:right;padding:15px 20px;border-bottom:1px solid var(--ln);color:var(--ink)}
+#pdpPage tr:last-child th,#pdpPage tr:last-child td{border-bottom:0}
+#pdpPage .note{margin:0;text-align:center;font-size:13px;line-height:1.7;color:var(--mu)}
+#pdpPage .icons{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 12px;text-align:center;padding-top:6px}
+#pdpPage .icons.layout-2col{grid-template-columns:repeat(2,1fr)}
+#pdpPage .icons svg{width:40px;height:40px;stroke:var(--acc);stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#pdpPage .icons b{display:block;margin-top:6px;font-size:15.5px;color:var(--ink)}
+#pdpPage .icons span{display:block;margin-top:3px;font-size:12.5px;color:var(--mu)}
+#pdpPage .svc{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;gap:10px;padding:18px 12px;background:var(--card-bg);border:1px solid var(--card-bd);border-radius:12px}
+#pdpPage .svc b{display:block;font-size:15.5px;color:var(--ink)}
+#pdpPage .svc span{font-size:12px;color:var(--mu)}
+#pdpPage .doc{width:64%;margin:0 auto;display:block;box-shadow:0 8px 26px rgba(0,0,0,.12);border-radius:6px;cursor:pointer}
+#pdpPage .custom-split{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+#pdpPage .custom-split.layout-right-img .cs-img{order:2}
+#pdpPage .custom-split img{width:100%;border-radius:8px;display:block}
+#pdpPage .custom-split h3,#pdpPage .custom-text-card h3{margin:0 0 10px;font-size:23px;font-family:'Noto Serif SC',serif}
+#pdpPage .custom-split p,#pdpPage .custom-text-card p{margin:0;font-size:15.5px;line-height:1.8;color:var(--mu)}
+#pdpPage .custom-text-card{border:1px solid var(--card-bd);background:var(--card-bg);border-radius:12px;padding:24px 28px;text-align:center}
+#pdpPage .placeholder-hero{height:440px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--hero-mu);border-bottom:1px dashed var(--ln);gap:10px;font-size:15px;padding:28px;text-align:center}
+
+/* External Right-Side Floating Candidate Picker Drawer (Outside 750px Canvas!) */
+.cand-drawer{
+  position:fixed;top:72px;right:20px;width:276px;max-height:calc(100vh - 96px);
+  background:#fff;border:1px solid var(--ui-ln);border-radius:16px;
+  box-shadow:0 18px 50px rgba(24,20,16,.22);z-index:85;
+  display:none;flex-direction:column;overflow:hidden;animation:drawerIn .18s ease;
+}
+.cand-drawer.open{display:flex}
+@keyframes drawerIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.cd-hd{padding:13px 14px;background:#faf8f4;border-bottom:1px solid var(--ui-ln);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cd-hd h3{margin:0;font-size:13.5px;font-weight:800}
+.cd-hd small{display:block;font-size:11px;color:var(--ui-mu);margin-top:2px}
+.cd-close{border:0;background:#ece6dc;width:26px;height:26px;border-radius:50%;cursor:pointer;font-size:15px;color:#5c5347;flex-shrink:0}
+.cd-body{padding:12px;overflow-y:auto;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.cd-card{position:relative;border:2px solid #ece6dc;border-radius:10px;overflow:hidden;cursor:pointer;background:#faf8f4;transition:all .14s}
+.cd-card:hover{transform:translateY(-2px);border-color:#c9a670}
+.cd-card.picked{border-color:#9a6b32;box-shadow:0 4px 12px rgba(154,107,50,.2)}
+.cd-card img{width:100%;height:106px;object-fit:cover;display:block}
+.cd-card .cd-lbl{padding:5px 6px;font-size:11px;font-weight:600;text-align:center;color:#3d362d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cd-card .cd-chk{position:absolute;top:6px;right:6px;width:20px;height:20px;border-radius:50%;background:#9a6b32;color:#fff;font-size:11px;font-weight:800;display:none;align-items:center;justify-content:center}
+.cd-card.picked .cd-chk{display:flex}
+.cd-ft{padding:10px 12px;border-top:1px solid var(--ui-ln);background:#faf8f4;display:flex;flex-direction:column;gap:6px}
+.cd-ft button{width:100%}
+
+/* Modals (Shop Onboarding & Post-Photo Generation Options Modal) */
+.modal-mask{position:fixed;inset:0;background:rgba(20,17,13,.68);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:300;padding:18px}
+.modal-mask.open{display:flex}
+.modal-box{background:#fff;border-radius:18px;width:410px;max-width:100%;padding:26px;box-shadow:0 24px 64px rgba(0,0,0,.32)}
+.modal-box h2{margin:0 0 6px;font-size:20px}
+.modal-box p.sub{margin:0 0 18px;color:var(--ui-mu);font-size:13px;line-height:1.6}
+.form-row{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+.form-row label{font-size:12px;font-weight:700;color:#4a433b}
+.form-row input{border:1px solid #dcd5c9;border-radius:9px;padding:10px 12px;font-size:14px;outline:none}
+.form-row input:focus{border-color:var(--ui-acc)}
+
+.opt-modal{background:#fff;border-radius:20px;width:620px;max-width:100%;max-height:92vh;display:flex;flex-direction:column;box-shadow:0 28px 80px rgba(0,0,0,.38);overflow:hidden}
+.opt-modal-hd{padding:18px 22px 14px;border-bottom:1px solid var(--ui-ln);display:flex;align-items:center;justify-content:space-between;gap:14px;background:#faf8f4}
+.opt-hd-left{display:flex;align-items:center;gap:12px}
+.opt-thumb{width:54px;height:54px;border-radius:12px;object-fit:cover;border:1px solid var(--ui-ln);background:#fff}
+.opt-hd-left h2{margin:0 0 3px;font-size:17px;font-weight:800}
+.opt-hd-left p{margin:0;font-size:12px;color:var(--ui-mu)}
+.modal-close{border:0;background:#efeae0;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:16px;color:#5c5347}
+.opt-modal-body{padding:14px 22px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.preset-row{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.preset-label{font-size:12px;color:var(--ui-mu);font-weight:700}
+.preset-pill{border:1px solid var(--ui-ln);background:#faf8f4;border-radius:99px;padding:5px 11px;font-size:12px;font-weight:600;cursor:pointer}
+.preset-pill.on{background:#221e19;border-color:#221e19;color:#f7ebd6}
+.opt-grid{display:flex;flex-direction:column;gap:8px}
+.opt-item{border:1.5px solid var(--ui-ln);border-radius:12px;padding:10px 13px;background:#fff;display:flex;flex-direction:column;gap:7px}
+.opt-item.checked{border-color:#c9a670;background:#fffdf9}
+.opt-item-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.opt-check-wrap{display:flex;align-items:center;gap:9px;cursor:pointer;flex:1}
+.opt-check-wrap input[type=checkbox]{width:17px;height:17px;accent-color:#9a6b32;cursor:pointer}
+.opt-name{font-size:13.5px;font-weight:800;display:flex;align-items:center;gap:6px}
+.opt-tag{font-size:10px;padding:2px 7px;border-radius:99px;background:#f3e7d2;color:#855821;font-weight:700}
+.opt-sub{font-size:11.5px;color:var(--ui-mu);margin-top:2px}
+.cnt-seg{display:inline-flex;background:#f4f0e8;border-radius:8px;padding:2px;gap:2px}
+.cnt-seg button{border:0;background:transparent;padding:4px 8px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;color:#6e655a}
+.cnt-seg button.on{background:#221e19;color:#f7ebd6}
+.opt-item:not(.checked) .cnt-seg,.opt-item:not(.checked) .opt-sub-opts{opacity:.38;pointer-events:none}
+.opt-sub-opts{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding-left:26px}
+.sub-chip{border:1px solid #dfd7c9;background:#fff;border-radius:7px;padding:3px 8px;font-size:11px;cursor:pointer;color:#5c5347;font-weight:600}
+.sub-chip.on{border-color:#9a6b32;background:rgba(154,107,50,.12);color:#7b511e}
+.opt-modal-ft{padding:12px 22px 16px;border-top:1px solid var(--ui-ln);background:#faf8f4;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.opt-summary{font-size:12px;color:#5c5347;line-height:1.5}
+.opt-summary b{color:#221e19;font-size:14px}
+.opt-ft-btns{display:flex;gap:8px}
+.btn-start-gen{padding:10px 20px;border-radius:11px;border:0;background:linear-gradient(135deg,#221e19,#4d3d2c);color:#f9e7c7;font-size:14px;font-weight:800;cursor:pointer}
+.btn-start-gen:disabled{opacity:.45;cursor:not-allowed}
+
+.toast{position:fixed;bottom:24px;right:24px;background:#221e19;color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;box-shadow:0 8px 28px rgba(0,0,0,.25);z-index:400;display:none}
+</style>
+</head>
+<body>
+
+<div id="updateBar" class="update-bar">
+  <span id="updateBarText"></span>
+  <span id="updateBarAct" style="display:flex;gap:8px;align-items:center"></span>
+</div>
+
+<header class="studio-header">
+  <div class="hd-left">
+    <div class="logo"><span class="logo-dot"></span>豆包珠宝商详工作台</div>
+    <button id="shopBadge" class="shop-pill" title="点击修改店铺名">未登记店铺</button>
+    <span id="agentPill" class="agent-pill off"><span class="pulse-dot"></span>检测豆包连接…</span>
+    <button id="verBadge" class="ver-pill" title="点击检查静态热更新">v2.3.5 · 检查更新</button>
+    <button id="bugReportBtn" class="ver-pill" title="遇到卡顿或异常？一键查看/复制诊断日志发给开发者秒查">🐛 反馈问题</button>
+  </div>
+  <div class="hd-actions">
+    <button id="clearNextBtn" class="btn" title="清空当前画布与旧图，开始做下一款">🧹 清空做下一款</button>
+    <button id="copyTextBtn" class="btn">复制上架文案</button>
+    <button id="exportHtmlBtn" class="btn">保存单文件 HTML</button>
+    <button id="exportPngBtn" class="btn btn-primary">导出长图 PNG</button>
+    <button id="exportSlicesBtn" class="btn btn-accent">导出抖店切片 ZIP</button>
+  </div>
+</header>
+
+<main class="workspace">
+  <!-- 左侧：上滚控制区 + 底部常驻「豆包对话 + 语音边说边改」 -->
+  <aside class="left-pane">
+    <div class="left-scroll">
+      <!-- Step 1: 10 类目 -->
+      <section class="step-card">
+        <div class="step-hd"><span><span class="step-num">1</span>选择珠宝类目</span><small style="color:var(--ui-mu);font-weight:400">自动匹配高定配色</small></div>
+        <div class="cat-tabs" id="catTabs"></div>
+      </section>
+
+      <!-- Step 2: 手机扫码拍照 -> 拍后弹窗选内容 -->
+      <section class="step-card">
+        <div class="step-hd"><span><span class="step-num">2</span>手机扫码拍照 → 选生成内容</span></div>
+        <div id="qrStage" class="qr-stage">
+          <div class="qr-img-wrap" id="qrWrap"><span style="color:#7a7064;font-size:12px">生成二维码中…</span></div>
+          <div class="qr-title">手机微信 / 相机扫码拍商品照</div>
+          <div class="qr-desc" id="qrDesc">拍完点确认，照片 1 秒自动传回此处（手机与电脑需在同一 Wi-Fi）</div>
+          <span id="localPickBtn" class="local-pick-link">或直接从电脑选一张实拍图</span>
+          <input id="localFileInput" type="file" accept="image/*" style="display:none">
+        </div>
+
+        <div id="confirmCard" class="confirm-card">
+          <div class="confirm-photo-box">
+            <span class="photo-tag" id="photoTag">✓ 已收到商品实拍图</span>
+            <img id="confirmedImg" src="" alt="待确认商品图">
+          </div>
+          <button id="openOptionsBtn" type="button" class="gen-btn">✨ 确认图片，选择要生成的内容 →</button>
+          <button id="rescanBtn" type="button" class="btn" style="width:100%">重新扫码拍一张</button>
+        </div>
+      </section>
+
+      <!-- 实时百分比进度卡片 -->
+      <section id="progressCard" class="progress-card">
+        <div class="prog-head">
+          <div class="prog-title" id="progTitle">⚡ 豆包正在无感生图…</div>
+          <div class="prog-pct" id="progPct">0%</div>
+        </div>
+        <div class="prog-bar-track"><div class="prog-bar-fill" id="progBarFill"></div></div>
+        <div class="prog-detail" id="progDetail">准备唤醒豆包生图引擎…</div>
+        <div class="stage-list" id="stageList"></div>
+        <div id="stallBox" style="display:none;margin-top:8px;padding:8px 10px;border-radius:9px;background:#fff4e2;border:1px solid #ecc68c;font-size:11.5px;color:#7a4b12;line-height:1.5">
+          <div id="stallMsg" style="margin-bottom:7px">🔔 豆包工作超过 25 秒未推进进度，可能正在后台等你点「允许/确认」或发了新消息：</div>
+          <button type="button" id="focusDoubaoStallBtn" class="btn btn-sm btn-accent" style="width:100%">🪟 一键切回豆包工作查看</button>
+        </div>
+        <div id="fallbackBox" style="display:none;margin-top:8px;padding-top:8px;border-top:1px dashed #e2bd89">
+          <div style="font-size:11.5px;color:#7a4b12;margin-bottom:7px">豆包后台守候已超时暂停，点下方一键复制指令发给豆包即可恢复：</div>
+          <button type="button" id="copyFallbackCmdBtn" class="btn btn-accent" style="width:100%">📋 复制兜底指令发给豆包</button>
+        </div>
+      </section>
+
+      <!-- Step 3: 模块顺序与新增模块 -->
+      <section class="step-card">
+        <div class="step-hd">
+          <span><span class="step-num">3</span>右侧模块管理与排序</span>
+          <button id="reopenOptSmallBtn" type="button" class="btn btn-sm" style="display:none">↻ 补充生成</button>
+        </div>
+        <div id="moduleOutline" class="outline-list"></div>
+        <div class="add-mod-row">
+          <button type="button" class="btn btn-sm" data-add-block="custom_img">＋ 整图块</button>
+          <button type="button" class="btn btn-sm" data-add-block="custom_split">＋ 图文分栏</button>
+          <button type="button" class="btn btn-sm" data-add-block="custom_text">＋ 文案块</button>
+          <button type="button" class="btn btn-sm" id="resetOrderBtn">恢复默认</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- 底部常驻：内嵌豆包改稿对话框 + 🎙 实时语音边说边改 -->
+    <section class="chat-dock">
+      <div class="chat-dock-hd">
+        <div class="chat-dock-title">💬 豆包实时播报 &amp; 对话改稿</div>
+        <div style="display:flex;align-items:center;gap:5px">
+          <button type="button" id="focusDoubaoMiniBtn" class="btn btn-sm" style="padding:2px 7px;font-size:10.5px" title="切回豆包工作窗口查看完整对话">🪟 切回豆包</button>
+          <span class="chat-badge off" id="chatBadge">检测连接中</span>
+        </div>
+      </div>
+      <div class="chat-history" id="chatHistory">
+        <div class="chat-msg ai">生成后想换图、改配色风格、调顺序或让豆包重画背景，直接在这里打字或点「🎙 语音」边说边改！</div>
+      </div>
+      <div class="chat-quick-row" id="chatQuickRow">
+        <button type="button" class="q-chip" data-q="换成黑金东方风格">🖤 黑金风格</button>
+        <button type="button" class="q-chip" data-q="主图换下一张">🖼 切下一张主图</button>
+        <button type="button" class="q-chip" data-q="把主图标题改精简高级一点">✨ 优化标题</button>
+        <button type="button" class="q-chip" data-q="再多生成 2 张上手模特图">✋ 补 2 张上手图</button>
+        <button type="button" class="q-chip" data-q="把包装图移到最下面">↕ 包装放底部</button>
+      </div>
+      <div class="voice-live-bar" id="voiceLiveBar">
+        <span id="voiceLiveTxt">🎙 实时聆听中，说完停顿 1 秒自动执行…</span>
+        <button type="button" id="stopVoiceInlineBtn" class="btn btn-sm" style="border-color:#e8b3af;color:#a82a22">停止</button>
+      </div>
+      <form class="chat-input-wrap" id="chatForm">
+        <button type="button" id="voiceToggleBtn" class="chat-voice-btn" title="开启实时语音边说边改">🎙 语音</button>
+        <textarea id="chatInput" class="chat-input" rows="1" placeholder="说想改什么：主图换浅大理石背景 / 换极简冷奢风…"></textarea>
+        <button type="submit" class="chat-send">发送</button>
+      </form>
+    </section>
+  </aside>
+
+  <!-- 右侧：100% 纯净一体化 750px 商详画布 -->
+  <section class="right-pane">
+    <div id="canvasProgStrip" class="canvas-prog-strip" title="点击展开居中进度大窗">
+      <div class="cp-pct" id="cpPct">0%</div>
+      <div class="cp-mid">
+        <div class="cp-txt" id="cpTxt">豆包正在生成您的专属珠宝素材…</div>
+        <div class="cp-bar"><div class="cp-fill" id="cpFill" style="width:0%"></div></div>
+      </div>
+      <div style="font-size:11px;color:#f0c36d;white-space:nowrap;font-weight:700">展开进度窗 ↗</div>
+    </div>
+
+    <div id="complianceBox" class="compliance-box compliance-ok">✓ 纯净一体化画布（所见即导出）· 已通过抖音 21 条珠宝合规监测</div>
+
+    <div class="preview-bar">
+      <div class="theme-seg" id="themeSeg" title="4 套高转化珠宝美学主题（明暗交替底色）">
+        <button type="button" data-theme="cold_lux" class="on"><span class="t-dot" style="background:#141923"></span>极简冷奢</button>
+        <button type="button" data-theme="black_gold"><span class="t-dot" style="background:#b98b3f"></span>黑金东方</button>
+        <button type="button" data-theme="jade_zen"><span class="t-dot" style="background:#1b2924"></span>东方玉韵</button>
+        <button type="button" data-theme="french_silk"><span class="t-dot" style="background:#9a734b"></span>法式柔光</button>
+      </div>
+      <div class="zoom-seg" id="zoomSeg">
+        <button data-z="0.65">65%</button>
+        <button data-z="0.8" class="on">80%</button>
+        <button data-z="1">100%</button>
+      </div>
+    </div>
+
+    <div id="previewStage" class="preview-stage" style="transform:scale(0.8)">
+      <div id="pdpPage" class="page" data-theme="cold_lux"></div>
+    </div>
+  </section>
+</main>
+
+<!-- 外置右侧「候选图抽屉」（绝不嵌在 750px 商详画布内部！） -->
+<aside id="candDrawer" class="cand-drawer">
+  <div class="cd-hd">
+    <div>
+      <h3 id="cdTitle">候选图挑选</h3>
+      <small id="cdSub">点击缩略图即时切换</small>
+    </div>
+    <button type="button" class="cd-close" id="cdCloseBtn" title="收起抽屉">×</button>
+  </div>
+  <div class="cd-body" id="cdBody"></div>
+  <div class="cd-ft">
+    <button type="button" class="btn btn-sm btn-accent" id="cdMoreBtn">✨ 让豆包再多生成 2 张这组图</button>
+    <button type="button" class="btn btn-sm" id="cdUploadBtn">📁 从电脑自传一张替换</button>
+  </div>
+</aside>
+
+<!-- 拍完照确认后的「选择要生成的内容」弹窗 -->
+<div id="optionsModal" class="modal-mask">
+  <div class="opt-modal">
+    <div class="opt-modal-hd">
+      <div class="opt-hd-left">
+        <img id="optThumb" class="opt-thumb" src="" alt="商品缩略图">
+        <div>
+          <h2>选择本次要生成的内容</h2>
+          <p id="optSubtitle">勾选后由豆包无感直出（消耗您的豆包额度，无需切回聊天框）</p>
+        </div>
+      </div>
+      <button type="button" class="modal-close" id="closeOptModalBtn">×</button>
+    </div>
+    <div class="opt-modal-body">
+      <div class="preset-row">
+        <span class="preset-label">快捷套餐：</span>
+        <button type="button" class="preset-pill on" data-preset="full">🔥 爆款全套推荐</button>
+        <button type="button" class="preset-pill" data-preset="fast">⚡ 极速上新精简版</button>
+        <button type="button" class="preset-pill" data-preset="wearOnly">✋ 仅补上手/模特图</button>
+      </div>
+      <div class="opt-grid" id="optGrid">
+        <div class="opt-item checked" data-key="hero">
+          <div class="opt-item-top">
+            <label class="opt-check-wrap">
+              <input type="checkbox" checked data-opt-chk="hero">
+              <div><div class="opt-name">质感场景主图（商详首图）<span class="opt-tag">必推</span></div><div class="opt-sub">锁定原图主体不变形，换高定陈列台与光影氛围</div></div>
+            </label>
+            <div class="cnt-seg" data-cnt-for="hero"><button type="button" data-n="1">1张</button><button type="button" data-n="2">2张</button><button type="button" data-n="3" class="on">3张</button></div>
+          </div>
+          <div class="opt-sub-opts" data-style-for="hero">
+            <span style="font-size:11px;color:var(--ui-mu)">风格：</span>
+            <button type="button" class="sub-chip on" data-val="暖光高定质感">暖光高定质感</button>
+            <button type="button" class="sub-chip" data-val="极简冷白高奢">极简冷白高奢</button>
+            <button type="button" class="sub-chip" data-val="暗调丝绒光影">暗调丝绒光影</button>
+          </div>
+        </div>
+        <div class="opt-item checked" data-key="wear">
+          <div class="opt-item-top">
+            <label class="opt-check-wrap">
+              <input type="checkbox" checked data-opt-chk="wear">
+              <div><div class="opt-name">上手 / 上身模特佩戴图 <span class="opt-tag">高转化</span></div><div class="opt-sub">自动识别佩戴部位，多张候选在画布外侧抽屉自由拼图</div></div>
+            </label>
+            <div class="cnt-seg" data-cnt-for="wear"><button type="button" data-n="1">1张</button><button type="button" data-n="2">2张</button><button type="button" data-n="3">3张</button><button type="button" data-n="4" class="on">4张</button></div>
+          </div>
+          <div class="opt-sub-opts" data-style-for="wear">
+            <span style="font-size:11px;color:var(--ui-mu)">部位：</span>
+            <button type="button" class="sub-chip on" data-val="auto">AI 自动识别</button>
+            <button type="button" class="sub-chip" data-val="手指（戒指）">手指</button>
+            <button type="button" class="sub-chip" data-val="手腕（手串/镯）">手腕</button>
+            <button type="button" class="sub-chip" data-val="锁骨（项链）">锁骨</button>
+            <button type="button" class="sub-chip" data-val="侧颜（耳饰）">侧颜</button>
+          </div>
+        </div>
+        <div class="opt-item checked" data-key="white">
+          <div class="opt-item-top">
+            <label class="opt-check-wrap"><input type="checkbox" checked data-opt-chk="white"><div><div class="opt-name">抖店合规纯白底图</div><div class="opt-sub">纯净白底 + 自然微阴影，直接可用于抖店商品主图</div></div></label>
+            <div class="cnt-seg" data-cnt-for="white"><button type="button" data-n="1">1张</button><button type="button" data-n="2" class="on">2张</button></div>
+          </div>
+        </div>
+        <div class="opt-item checked" data-key="detail">
+          <div class="opt-item-top">
+            <label class="opt-check-wrap"><input type="checkbox" checked data-opt-chk="detail"><div><div class="opt-name">微距工艺细节 / 日常生活图</div><div class="opt-sub">展示镶口、抛光、纹理细节与日常搭配氛围</div></div></label>
+            <div class="cnt-seg" data-cnt-for="detail"><button type="button" data-n="1">1张</button><button type="button" data-n="2" class="on">2张</button></div>
+          </div>
+        </div>
+        <div class="opt-item checked" data-key="pack">
+          <div class="opt-item-top">
+            <label class="opt-check-wrap"><input type="checkbox" checked data-opt-chk="pack"><div><div class="opt-name">高质感礼盒包装图</div><div class="opt-sub">丝绒/木质礼盒 + 手提袋开箱感，拉升送礼转化</div></div></label>
+            <div class="cnt-seg" data-cnt-for="pack"><button type="button" data-n="1">1张</button><button type="button" data-n="2" class="on">2张</button></div>
+          </div>
+        </div>
+        <div class="opt-item checked" data-key="copy">
+          <div class="opt-item-top">
+            <label class="opt-check-wrap"><input type="checkbox" checked data-opt-chk="copy"><div><div class="opt-name">自动生成合规参数表、卖点与保养须知</div><div class="opt-sub">按 10 类目国标 + 抖音 21 条禁限词自动起草</div></div></label>
+            <span style="font-size:11px;color:var(--ui-ok);font-weight:700">零生图消耗</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="opt-modal-ft">
+      <div class="opt-summary" id="optSummary"></div>
+      <div class="opt-ft-btns">
+        <button type="button" class="btn" id="cancelOptBtn">返回换图</button>
+        <button type="button" class="btn-start-gen" id="startGenBtn">🚀 无感一键开始生成</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 首次打开：填写店铺名称弹窗 -->
+<div id="shopModal" class="modal-mask">
+  <div class="modal-box">
+    <h2>欢迎使用豆包珠宝商详工作台</h2>
+    <p class="sub">先填一下您的店铺名称，系统会自动展示在商详首图品牌位并为您记住，之后无需填任何复杂表单。</p>
+    <form id="shopForm">
+      <div class="form-row">
+        <label for="modalShopName">店铺名称（必填）</label>
+        <input id="modalShopName" type="text" required minlength="2" maxlength="40" placeholder="例如：蛋挞珠宝严选 / 翠韵翡翠">
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;padding:12px;font-size:15px">进入工作台</button>
+    </form>
+  </div>
+</div>
+
+<!-- 点击生成后居中弹出：实时生图进度大窗 -->
+<div id="genProgressModal" class="modal-mask">
+  <div class="gen-prog-modal">
+    <div id="gmHd" class="gm-hd">
+      <div>
+        <div id="gmTitle" class="gm-hd-title">⚡ 豆包正在为您全速生图…</div>
+        <p id="gmSub" class="gm-hd-sub">请保持当前页面打开，每生成一组图都会实时同步到右侧画布</p>
+      </div>
+      <div id="gmPct" class="gm-pct-badge">0%</div>
+    </div>
+    <div class="gm-body">
+      <div class="gm-bar-track"><div id="gmBarFill" class="gm-bar-fill"></div></div>
+      <div id="gmMsgBox" class="gm-msg-box">正在无感唤醒豆包工作生图引擎…</div>
+      <div id="gmStageList" class="stage-list"></div>
+      <div id="gmPreviewStrip" class="gm-preview-strip">
+        <div style="font-size:11.5px;font-weight:700;color:#4a433b">✨ 已出炉素材实时预览：</div>
+        <div id="gmPreviewThumbs" class="gm-preview-thumbs"></div>
+      </div>
+      <div id="gmAlertBox" style="display:none;padding:10px 12px;border-radius:10px;background:#fff4e2;border:1px solid #ecc68c;font-size:12px;color:#7a4b12;line-height:1.55">
+        <div id="gmAlertMsg" style="margin-bottom:8px"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" id="gmFocusDoubaoBtn" class="btn btn-sm btn-accent" style="flex:1">🪟 一键切回豆包工作查看</button>
+          <button type="button" id="gmCopyFallbackBtn" class="btn btn-sm" style="display:none">📋 复制兜底指令</button>
+        </div>
+      </div>
+    </div>
+    <div class="gm-ft">
+      <span id="gmFootTip" style="font-size:11.5px;color:var(--ui-mu)">消耗您自己的豆包额度 · 边出图边上墙</span>
+      <div style="display:flex;gap:8px">
+        <button type="button" id="gmMinimizeBtn" class="btn">收起到画布边看边等</button>
+        <button type="button" id="gmDoneBtn" class="btn-start-gen" style="display:none">✨ 立即查看并精修商详</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 内置 Bug 反馈与自动诊断弹窗 -->
+<div id="diagModal" class="modal-mask">
+  <div class="opt-modal" style="width:580px">
+    <div class="opt-modal-hd">
+      <div class="opt-hd-left">
+        <div>
+          <h2>🐛 反馈问题 · 自动诊断日志</h2>
+          <p>系统已自动记录全链路状态与异常（不含商品原图与隐私），一键复制发给开发者即可秒定位根因</p>
+        </div>
+      </div>
+      <button type="button" class="modal-close" id="closeDiagBtn">×</button>
+    </div>
+    <div class="opt-modal-body">
+      <div id="diagSummary" style="background:#faf8f4;border:1px solid var(--ui-ln);border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.7">正在读取诊断快照…</div>
+      <div class="form-row" style="margin:0">
+        <label for="diagUserNote">补充一句话描述你刚遇到了什么（选填）</label>
+        <input id="diagUserNote" type="text" maxlength="200" placeholder="例如：点生图后一直停在 15% 没动 / 某个类目排版有遮挡">
+      </div>
+      <div style="font-size:11.5px;font-weight:700;color:#4a433b">最近自动捕获的运行事件与错误（自动脱敏）：</div>
+      <pre id="diagEventsPre" style="margin:0;max-height:210px;overflow:auto;background:#1d1a16;color:#efe5d4;padding:10px 12px;border-radius:10px;font-size:11px;line-height:1.5;white-space:pre-wrap;word-break:break-all">加载中…</pre>
+    </div>
+    <div class="opt-modal-ft">
+      <button type="button" class="btn" id="dlDiagBtn">💾 下载日志 JSON</button>
+      <div class="opt-ft-btns">
+        <button type="button" class="btn" id="cancelDiagBtn">关闭</button>
+        <button type="button" class="btn-start-gen" id="copyDiagBtn">📋 一键复制诊断报告</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="/vendor-modern-screenshot.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var IS_HTTP = location.protocol.startsWith('http');
+  var RULES = null;
+
+  var CARE_SVG = {
+    water: '<svg viewBox="0 0 48 48"><path d="M24 8c6 9 10 14 10 20a10 10 0 0 1-20 0c0-6 4-11 10-20z"/><path d="M8 8l32 32"/></svg>',
+    chem: '<svg viewBox="0 0 48 48"><path d="M19 8h10M21 8v12l-9 16a3 3 0 0 0 3 4h18a3 3 0 0 0 3-4l-9-16V8"/><path d="M8 8l32 32"/></svg>',
+    impact: '<svg viewBox="0 0 48 48"><rect x="12" y="14" width="24" height="20" rx="3"/><path d="M8 8l32 32"/></svg>',
+    clean: '<svg viewBox="0 0 48 48"><path d="M10 30c6-2 12-2 18 0l10-6"/><path d="M10 36c6-2 14-2 20 0"/><path d="M30 10l2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/></svg>',
+    store: '<svg viewBox="0 0 48 48"><rect x="9" y="16" width="30" height="22" rx="2"/><path d="M9 22h30M20 16v-4h8v4"/></svg>',
+    check: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="15"/><path d="M24 15v10l6 4"/></svg>',
+  };
+
+  var CAT_DEFAULT_THEME = {
+    diamond: 'cold_lux', kgold: 'cold_lux', silver: 'cold_lux',
+    gold: 'black_gold',
+    jadeite: 'jade_zen', hetian: 'jade_zen', turquoise: 'jade_zen', bodhi: 'jade_zen',
+    pearl: 'french_silk', crystal: 'french_silk',
+  };
+  var THEME_NAMES = {
+    cold_lux: '极简冷奢风',
+    black_gold: '黑金东方风',
+    jade_zen: '东方玉韵风',
+    french_silk: '法式柔光风',
+  };
+
+  var SLOT_META = {
+    hero:  { title: '首图主图候选', multi: false },
+    full1: { title: '上手 / 模特图候选', multi: true },
+    duo:   { title: '白底 / 细节图候选', multi: true },
+    pack:  { title: '礼盒包装图候选', multi: false },
+  };
+
+  var BLOCK_LAYOUTS = {
+    hero: [['overlay', '压图居中'], ['split', '上图下文']],
+    full1: [['full', '通栏展示'], ['inset', '留白卡片']],
+    pack: [['full', '通栏大图'], ['inset', '留白卡片']],
+    duo: [['seamless', '无隙拼图'], ['gap', '留缝拼图'], ['stack', '上下大图']],
+    notices: [['two', '双列'], ['single', '单列']],
+    care: [['3col', '三列'], ['2col', '两列']],
+    custom: [['full', '整张大图'], ['left_img', '左图右文'], ['right_img', '右图左文'], ['text_only', '纯文案卡']],
+  };
+
+  function defaultBlocks() {
+    return [
+      { id: 'hero', type: 'hero', label: '首图主图', hidden: false, layout: 'overlay' },
+      { id: 'specs', type: 'specs', label: '核心卖点条', hidden: false, layout: 'default' },
+      { id: 'grades', type: 'grades', label: '品质档位（深色焦点）', hidden: false, layout: 'default' },
+      { id: 'full1', type: 'full1', label: '上身 / 上手模特图', hidden: false, layout: 'full', caption: '佩戴比例与自然光上身参考（效果示意）' },
+      { id: 'duo', type: 'duo', label: '白底 / 细节多图', hidden: false, layout: 'seamless', caption: '纯白底细节与工艺多角度实拍' },
+      { id: 'params', type: 'params', label: '商品参数表', hidden: false, layout: 'default' },
+      { id: 'cert', type: 'cert', label: '鉴定证书', hidden: false, layout: 'default' },
+      { id: 'pack', type: 'pack', label: '礼盒包装', hidden: false, layout: 'full' },
+      { id: 'notices', type: 'notices', label: '买前须知', hidden: false, layout: 'two' },
+      { id: 'care', type: 'care', label: '保养攻略', hidden: false, layout: '3col' },
+      { id: 'service', type: 'service', label: '服务保障', hidden: false, layout: 'default' },
+    ];
+  }
+
+  var state = {
+    shopName: '',
+    category: 'diamond',
+    theme: 'cold_lux',
+    themePinned: false,
+    pendingPhoto: '',
+    photoVersion: 0,
+    resultVersion: 0,
+    lastChatReplyId: '',
+    lastMirroredProgMsg: '',
+    lastProgPct: -1,
+    lastProgChangedAt: 0,
+    stallNotified: false,
+    progModalDismissed: false,
+    lastDoubaoPrompt: '开始生成',
+    agentStatus: 'offline',
+    agentListening: false,
+    generated: false,
+    activeDrawerSlot: '',
+    title: '',
+    keywords: '',
+    lead: '',
+    fields: {},
+    grades: {},
+    certOrg: '',
+    certNo: '',
+    packDesc: '',
+    services: ['7 天无理由退换', '48 小时内发货', '免费清洁咨询', '支持尺寸定制'],
+    images: { hero: '', full1: '', duo1: '', duo2: '', cert: '', pack: '' },
+    candidates: { hero: [], full1: [], duo: [], pack: [] },
+    selectedIdx: { hero: [0], full1: [0, 1], duo: [0, 1], pack: [0] },
+    blocks: defaultBlocks(),
+    genOptions: {
+      hero:   { enabled: true, count: 3, style: '暖光高定质感' },
+      wear:   { enabled: true, count: 4, part: 'auto' },
+      white:  { enabled: true, count: 2 },
+      detail: { enabled: true, count: 2 },
+      pack:   { enabled: true, count: 2 },
+      copy:   { enabled: true },
+    },
+  };
+
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function toast(msg) {
+    var el = $('toast'); el.textContent = msg; el.style.display = 'block';
+    clearTimeout(toast._t); toast._t = setTimeout(function () { el.style.display = 'none'; }, 2800);
+  }
+
+  // ===== Automatic Client Error & Lifecycle Reporter =====
+  var localLogs = [];
+  function reportClientLog(eventName, detail, level) {
+    var item = { ts: new Date().toTimeString().slice(0, 8), level: level || 'info', event: eventName, detail: detail || {} };
+    localLogs.push(item);
+    if (localLogs.length > 80) localLogs.shift();
+    if (!IS_HTTP) return;
+    try {
+      fetch('/api/client-log', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ event: eventName, level: level || 'info', detail: detail || {} }),
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  window.addEventListener('error', function (ev) {
+    reportClientLog('js_error', { msg: String(ev.message || ''), line: ev.lineno || 0, col: ev.colno || 0 }, 'error');
+  });
+  window.addEventListener('unhandledrejection', function (ev) {
+    reportClientLog('promise_rejection', { reason: String((ev.reason && ev.reason.message) || ev.reason || '') }, 'error');
+  });
+
+  function updateAgentBadge(status) {
+    var prev = state.agentStatus;
+    state.agentStatus = status || 'offline';
+    state.agentListening = (state.agentStatus === 'listening' || state.agentStatus === 'working');
+    if (prev !== state.agentStatus) {
+      reportClientLog('agent_status_change', { from: prev, to: state.agentStatus });
+    }
+    var pill = $('agentPill'), cbadge = $('chatBadge');
+    if (!pill) return;
+    if (state.agentStatus === 'working') {
+      pill.className = 'agent-pill working';
+      pill.innerHTML = '<span class="pulse-dot"></span>⚡ 豆包已接单 · 正在全速生图中';
+      if (cbadge) { cbadge.className = 'chat-badge'; cbadge.textContent = '豆包生图中'; }
+    } else if (state.agentStatus === 'listening') {
+      pill.className = 'agent-pill on';
+      pill.innerHTML = '<span class="pulse-dot"></span>豆包在线待命 · 免切窗口直出';
+      if (cbadge) { cbadge.className = 'chat-badge'; cbadge.textContent = '在线直连 · 免切窗口'; }
+    } else {
+      pill.className = 'agent-pill off';
+      pill.innerHTML = '<span class="pulse-dot"></span>未连豆包（请从豆包工作打开）';
+      if (cbadge) { cbadge.className = 'chat-badge off'; cbadge.textContent = '离线兜底态'; }
+    }
+  }
+
+  // Pure-JS STORE ZIP builder for Douyin slices
+  var CRC = (function () {
+    var t = new Uint32Array(256);
+    for (var i = 0; i < 256; i++) { var c = i; for (var k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1); t[i] = c >>> 0; }
+    return t;
+  })();
+  function crc32(u8) { var c = 0xffffffff; for (var i = 0; i < u8.length; i++) c = CRC[(c ^ u8[i]) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
+  function buildZip(files) {
+    var enc = new TextEncoder(), loc = [], cen = [], off = 0;
+    files.forEach(function (f) {
+      var nm = enc.encode(f.name), d = f.data, crc = crc32(d);
+      var lh = new Uint8Array(30), lv = new DataView(lh.buffer);
+      lv.setUint32(0, 0x04034b50, true); lv.setUint16(4, 20, true); lv.setUint16(6, 0x0800, true);
+      lv.setUint32(14, crc, true); lv.setUint32(18, d.length, true); lv.setUint32(22, d.length, true); lv.setUint16(26, nm.length, true);
+      loc.push(lh, nm, d);
+      var ch = new Uint8Array(46), cv = new DataView(ch.buffer);
+      cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true); cv.setUint16(8, 0x0800, true);
+      cv.setUint32(16, crc, true); cv.setUint32(20, d.length, true); cv.setUint32(24, d.length, true); cv.setUint16(28, nm.length, true); cv.setUint32(42, off, true);
+      cen.push(ch, nm); off += lh.length + nm.length + d.length;
+    });
+    var cs = cen.reduce(function (a, b) { return a + b.length; }, 0);
+    var eocd = new Uint8Array(22), ev = new DataView(eocd.buffer);
+    ev.setUint32(0, 0x06054b50, true); ev.setUint16(8, files.length, true); ev.setUint16(10, files.length, true); ev.setUint32(12, cs, true); ev.setUint32(16, off, true);
+    return new Blob(loc.concat(cen, [eocd]), { type: 'application/zip' });
+  }
+
+  function compressFile(file, maxW) {
+    maxW = maxW || 1500;
+    return new Promise(function (resolve, reject) {
+      var r = new FileReader(); r.onerror = reject;
+      r.onload = function () {
+        var im = new Image(); im.onerror = function () { resolve(r.result); };
+        im.onload = function () {
+          var sc = im.naturalWidth > maxW ? maxW / im.naturalWidth : 1;
+          var c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * sc); c.height = Math.round(im.naturalHeight * sc);
+          c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+          resolve(c.toDataURL('image/jpeg', 0.88));
+        };
+        im.src = r.result;
+      };
+      r.readAsDataURL(file);
+    });
+  }
+
+  function pickOneImage(cb) {
+    var inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*';
+    inp.onchange = async function () { if (inp.files && inp.files[0]) cb(await compressFile(inp.files[0], 1500)); };
+    inp.click();
+  }
+
+  function applyTheme(themeId, isManual) {
+    if (!THEME_NAMES[themeId]) themeId = 'cold_lux';
+    state.theme = themeId;
+    if (isManual) state.themePinned = true;
+    $('pdpPage').setAttribute('data-theme', themeId);
+    $('themeSeg').querySelectorAll('button[data-theme]').forEach(function (b) {
+      b.classList.toggle('on', b.dataset.theme === themeId);
+    });
+  }
+
+  function refreshQr() {
+    if (!IS_HTTP) {
+      $('qrWrap').innerHTML = '<div style="font-size:12px;color:#7a7064;padding:10px">离线单文件模式，可点击下方直接选图</div>';
+      $('qrDesc').textContent = '在豆包工作运行本地服务时会自动显示局域网扫码二维码';
+      return;
+    }
+    $('qrWrap').innerHTML = '<img src="/api/qr.svg?cat=' + encodeURIComponent(state.category) + '&t=' + Date.now() + '" alt="扫码拍照二维码">';
+  }
+
+  function clearProductDataOnly() {
+    state.generated = false;
+    state.title = '';
+    state.keywords = '';
+    state.lead = '';
+    state.fields = {};
+    state.grades = {};
+    state.certOrg = '';
+    state.certNo = '';
+    state.packDesc = '';
+    state.images = { hero: '', full1: '', duo1: '', duo2: '', cert: '', pack: '' };
+    state.candidates = { hero: [], full1: [], duo: [], pack: [] };
+    state.selectedIdx = { hero: [0], full1: [0, 1], duo: [0, 1], pack: [0] };
+    state.blocks = defaultBlocks();
+    closeDrawer();
+    $('progressCard').className = 'progress-card';
+    $('canvasProgStrip').classList.remove('show');
+    if ($('genProgressModal')) $('genProgressModal').classList.remove('open');
+    if ($('stallBox')) $('stallBox').style.display = 'none';
+    state.lastMirroredProgMsg = '';
+    state.lastProgPct = -1;
+    state.lastProgChangedAt = 0;
+    state.stallNotified = false;
+    state.progModalDismissed = false;
+    document.title = '豆包珠宝商详工作台 · 高颜值多风格 · 无感出全套';
+    $('reopenOptSmallBtn').style.display = 'none';
+    $('openOptionsBtn').textContent = '✨ 确认图片，选择要生成的内容 →';
+  }
+
+  async function resetSessionForNextSku(notify) {
+    clearProductDataOnly();
+    state.pendingPhoto = '';
+    $('confirmCard').style.display = 'none';
+    $('qrStage').style.display = 'block';
+    $('updateBar').style.display = 'none';
+    if (IS_HTTP) {
+      try {
+        await fetch('/api/reset-session', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+      } catch (e) {}
+    }
+    refreshQr();
+    renderOutline();
+    renderPreview();
+    if (notify) toast('✨ 画布已清空，可以直接扫码拍下一款商品！');
+  }
+
+  function showConfirmPhoto(dataUrl, label, isNewProduct) {
+    if (isNewProduct) {
+      clearProductDataOnly();
+      state.images.hero = dataUrl;
+      renderOutline();
+      renderPreview();
+    }
+    state.pendingPhoto = dataUrl;
+    $('confirmedImg').src = dataUrl;
+    if (label) $('photoTag').textContent = label;
+    $('qrStage').style.display = 'none';
+    $('confirmCard').style.display = 'block';
+  }
+
+  function showQrStage() {
+    resetSessionForNextSku(false);
+  }
+
+  // ===== External Floating Candidate Drawer (Zero Canvas Clutter!) =====
+  function getPickedSources(slot) {
+    var pool = state.candidates[slot] || [];
+    if (pool.length) {
+      var idxs = (state.selectedIdx[slot] || [0]).filter(function (i) { return i >= 0 && i < pool.length; });
+      if (!idxs.length) idxs = [0];
+      return idxs.map(function (i) { return pool[i].src; });
+    }
+    if (slot === 'duo') return [state.images.duo1, state.images.duo2].filter(Boolean);
+    return state.images[slot] ? [state.images[slot]] : [];
+  }
+
+  function toggleCandidate(slot, idx, multi) {
+    var pool = state.candidates[slot] || [];
+    if (idx < 0 || idx >= pool.length) return;
+    if (!multi) {
+      state.selectedIdx[slot] = [idx];
+      state.images[slot] = pool[idx].src;
+    } else {
+      var cur = (state.selectedIdx[slot] || [0]).slice();
+      var pos = cur.indexOf(idx);
+      if (pos > -1) {
+        if (cur.length === 1) { toast('该模块至少保留 1 张展示图'); return; }
+        cur.splice(pos, 1);
+      } else {
+        if (cur.length >= 4) { toast('同模块最多同时勾选 4 张拼图'); return; }
+        cur.push(idx);
+      }
+      state.selectedIdx[slot] = cur;
+    }
+    renderPreview();
+    if (state.activeDrawerSlot === slot) openDrawer(slot);
+  }
+
+  function openDrawer(slot) {
+    var meta = SLOT_META[slot];
+    if (!meta) return;
+    var pool = state.candidates[slot] || [];
+    if (!pool.length) {
+      var cur = getPickedSources(slot);
+      if (!cur.length) { toast('该模块暂无候选图，可先让豆包生成或点换图自传'); return; }
+      pool = cur.map(function (u, i) { return { src: u, label: '当前图 ' + (i + 1) }; });
+      state.candidates[slot] = pool;
+      state.selectedIdx[slot] = pool.map(function (_, i) { return i; });
+    }
+    state.activeDrawerSlot = slot;
+    var picked = state.selectedIdx[slot] || [0];
+    $('cdTitle').textContent = meta.title;
+    $('cdSub').textContent = (meta.multi ? '支持多选 1–4 张自动拼图' : '点击缩略图一键切换') + ' · 已选 ' + picked.length + '/' + pool.length;
+    $('cdBody').innerHTML = pool.map(function (it, idx) {
+      var on = picked.indexOf(idx) > -1;
+      return '<div class="cd-card' + (on ? ' picked' : '') + '" data-cd-idx="' + idx + '">' +
+        '<img src="' + it.src + '" alt="候选">' +
+        '<span class="cd-chk">✓</span>' +
+        '<div class="cd-lbl">' + esc(it.label || ('候选 ' + (idx + 1))) + '</div>' +
+      '</div>';
+    }).join('');
+    $('candDrawer').classList.add('open');
+    highlightSelectedBlock();
+  }
+
+  function closeDrawer() {
+    state.activeDrawerSlot = '';
+    $('candDrawer').classList.remove('open');
+    highlightSelectedBlock();
+  }
+
+  function highlightSelectedBlock() {
+    document.querySelectorAll('#pdpPage .mod-block').forEach(function (el) {
+      el.classList.toggle('selected-blk', el.dataset.blockId === state.activeDrawerSlot);
+    });
+  }
+
+  // ===== Post-Photo Generation Options Modal =====
+  function refreshOptionSummary() {
+    var o = state.genOptions;
+    var total = 0, groups = 0;
+    ['hero', 'wear', 'white', 'detail', 'pack'].forEach(function (k) {
+      if (o[k].enabled) { total += o[k].count; groups += 1; }
+    });
+    if (groups === 0 && !o.copy.enabled) {
+      $('optSummary').innerHTML = '<span style="color:#c93b32;font-weight:700">请至少勾选 1 项要生成的内容</span>';
+      $('startGenBtn').disabled = true;
+      return;
+    }
+    $('startGenBtn').disabled = false;
+    $('optSummary').innerHTML =
+      '已选 <b>' + groups + '</b> 组生图' + (o.copy.enabled ? ' + 合规文案' : '') + ' · 共 <b>' + total + '</b> 张候选图' +
+      '<br><span style="color:#7a7064">预计约 ' + Math.max(10, total * 4) + '–' + Math.max(20, total * 6) + ' 秒 · 消耗您的豆包额度</span>';
+  }
+
+  function syncOptionsModalUI() {
+    var o = state.genOptions;
+    ['hero', 'wear', 'white', 'detail', 'pack', 'copy'].forEach(function (k) {
+      var item = document.querySelector('.opt-item[data-key="' + k + '"]');
+      var chk = document.querySelector('[data-opt-chk="' + k + '"]');
+      if (chk) chk.checked = !!o[k].enabled;
+      if (item) item.classList.toggle('checked', !!o[k].enabled);
+      var seg = document.querySelector('[data-cnt-for="' + k + '"]');
+      if (seg) seg.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', Number(b.dataset.n) === o[k].count); });
+    });
+    refreshOptionSummary();
+  }
+
+  function openOptionsModal() {
+    if (!state.pendingPhoto) { toast('请先扫码拍照或选一张实拍图'); return; }
+    var cat = RULES && RULES.categories[state.category];
+    $('optThumb').src = state.pendingPhoto;
+    $('optSubtitle').textContent = '当前类目：' + (cat ? (cat.icon + ' ' + cat.label) : state.category) + ' · 风格：' + THEME_NAMES[state.theme];
+    $('startGenBtn').textContent = state.agentListening ? '🚀 无感一键开始生成' : '确认清单并触发豆包生成';
+    syncOptionsModalUI();
+    $('optionsModal').classList.add('open');
+  }
+
+  // ===== Block Manipulation =====
+  function findBlock(id) { return state.blocks.find(function (b) { return b.id === id; }); }
+  function moveBlock(fromId, toId) {
+    if (!fromId || !toId || fromId === toId) return;
+    var fi = state.blocks.findIndex(function (b) { return b.id === fromId; });
+    var ti = state.blocks.findIndex(function (b) { return b.id === toId; });
+    if (fi < 0 || ti < 0) return;
+    var it = state.blocks.splice(fi, 1)[0]; state.blocks.splice(ti, 0, it);
+    renderOutline(); renderPreview();
+  }
+  function shiftBlock(id, delta) {
+    var i = state.blocks.findIndex(function (b) { return b.id === id; }), n = i + delta;
+    if (i < 0 || n < 0 || n >= state.blocks.length) return;
+    var it = state.blocks.splice(i, 1)[0]; state.blocks.splice(n, 0, it);
+    renderOutline(); renderPreview();
+  }
+  function cycleLayout(id) {
+    var b = findBlock(id); if (!b || !BLOCK_LAYOUTS[b.type]) return;
+    var list = BLOCK_LAYOUTS[b.type];
+    var idx = list.findIndex(function (x) { return x[0] === b.layout; });
+    var nxt = list[(idx + 1) % list.length];
+    b.layout = nxt[0];
+    renderOutline(); renderPreview();
+    toast('「' + b.label + '」已切换为：' + nxt[1]);
+  }
+  function toggleBlock(id) {
+    var i = state.blocks.findIndex(function (b) { return b.id === id; });
+    if (i < 0) return;
+    var b = state.blocks[i];
+    if (b.type === 'custom') state.blocks.splice(i, 1);
+    else b.hidden = !b.hidden;
+    if (state.activeDrawerSlot === id) closeDrawer();
+    renderOutline(); renderPreview();
+  }
+  function addCustom(kind, src, title, text) {
+    var blk = {
+      id: 'c_' + Math.random().toString(36).slice(2, 7),
+      type: 'custom',
+      label: title || (kind === 'custom_split' ? '图文分栏' : kind === 'custom_text' ? '自定义文案' : '自定义整图'),
+      hidden: false,
+      layout: kind === 'custom_split' ? 'left_img' : kind === 'custom_text' ? 'text_only' : 'full',
+      title: title || '工艺与佩戴亮点',
+      text: text || '直接点击修改文字内容，支持自由拖拽到任意位置。',
+      src: src || '',
+    };
+    var si = state.blocks.findIndex(function (b) { return b.id === 'service'; });
+    if (si > -1) state.blocks.splice(si, 0, blk); else state.blocks.push(blk);
+    renderOutline(); renderPreview();
+  }
+
+  function renderOutline() {
+    $('moduleOutline').innerHTML = state.blocks.map(function (b, idx) {
+      var hasCands = SLOT_META[b.type] && ((state.candidates[b.type] || []).length > 0 || getPickedSources(b.type).length > 0);
+      return '<div class="outline-item' + (b.hidden ? ' hidden-blk' : '') + '" draggable="true" data-ol-id="' + esc(b.id) + '">' +
+        '<span><span style="color:#9a6b32">⋮⋮</span> ' + (idx + 1) + '. ' + esc(b.label) + '</span>' +
+        '<span style="display:flex;gap:3px">' +
+          (hasCands ? '<button type="button" data-ol-pick="' + esc(b.type) + '" style="color:#9a6b32;font-weight:700">选图</button>' : '') +
+          (BLOCK_LAYOUTS[b.type] ? '<button type="button" data-ol-lay="' + esc(b.id) + '">布局</button>' : '') +
+          '<button type="button" data-ol-up="' + esc(b.id) + '">↑</button>' +
+          '<button type="button" data-ol-dn="' + esc(b.id) + '">↓</button>' +
+          '<button type="button" data-ol-tg="' + esc(b.id) + '">' + (b.type === 'custom' ? '删' : (b.hidden ? '显' : '隐')) + '</button>' +
+        '</span></div>';
+    }).join('');
+  }
+
+  function toolbarHtml(b) {
+    var lays = BLOCK_LAYOUTS[b.type];
+    var layName = lays ? (lays.find(function (x) { return x[0] === b.layout; }) || lays[0])[1] : '';
+    var candCnt = SLOT_META[b.type] ? (state.candidates[b.type] || []).length : 0;
+    var hasImg = ['hero', 'full1', 'pack', 'cert', 'custom'].indexOf(b.type) > -1;
+    return '<div class="mod-toolbar" contenteditable="false">' +
+      (candCnt > 0 ? '<button type="button" class="pick-btn" data-b-pick="' + esc(b.type) + '">🎨 选候选图 (' + candCnt + '张)</button>' : '') +
+      '<span class="drag-handle">⋮⋮ 拖拽</span>' +
+      (lays ? '<button type="button" data-b-lay="' + esc(b.id) + '">布局:' + esc(layName) + '</button>' : '') +
+      (hasImg && !candCnt ? '<button type="button" data-b-img="' + esc(b.id) + '">换图</button>' : '') +
+      '<button type="button" class="danger" data-b-del="' + esc(b.id) + '">' + (b.type === 'custom' ? '删' : '隐') + '</button>' +
+    '</div>';
+  }
+
+  function checkComplianceOnCanvas() {
+    if (!RULES) return;
+    var txt = $('pdpPage').innerText || '';
+    var hasCert = !!(state.images.cert || state.certNo);
+    var hits = [];
+    RULES.complianceRules.forEach(function (rule) {
+      if (rule.categories.indexOf(state.category) === -1) return;
+      if (rule.requireNoCert && hasCert) return;
+      var m = txt.match(new RegExp(rule.pattern, 'i'));
+      if (m) hits.push('「' + m[0] + '」' + rule.message);
+    });
+    var box = $('complianceBox');
+    if (!hits.length) {
+      box.className = 'compliance-box compliance-ok';
+      box.textContent = '✓ 纯净一体化预览（已通过抖音 21 条合规监测）· 点击任意图片在右侧外置抽屉选图，完全不遮挡详情页';
+    } else {
+      box.className = 'compliance-box compliance-alert';
+      box.innerHTML = '<b>发现 ' + hits.length + ' 条合规风险：</b>' + esc(hits.join('；'));
+    }
+  }
+
+  // ===== Render 100% Pure Cohesive Multi-Surface 750px Preview =====
+  function renderPreview() {
+    if (!RULES) return;
+    var cat = RULES.categories[state.category];
+    var page = $('pdpPage');
+    page.setAttribute('data-theme', state.theme);
+
+    var brand = state.shopName || '珠宝严选';
+    var title = state.title || (cat.label + '甄选款式（点此直接改标题）');
+    var keywords = state.keywords || '实拍呈现 · 工艺精细 · 合规透明';
+    var lead = state.lead || cat.sellingPoints[0] || '';
+
+    var heroList = getPickedSources('hero');
+    var heroSrc = heroList[0] || '';
+    var fullList = getPickedSources('full1');
+    var duoList = getPickedSources('duo');
+    var packList = getPickedSources('pack');
+    var packSrc = packList[0] || '';
+
+    var parts = [], si = 0;
+    state.blocks.forEach(function (blk) {
+      if (blk.hidden) return;
+      var tb = toolbarHtml(blk);
+      var open = function (cls, name, styleStr) {
+        si += 1;
+        return '<section class="mod-block ' + cls + (blk.id === state.activeDrawerSlot ? ' selected-blk' : '') + '" draggable="true" data-block-id="' + esc(blk.id) + '" data-slice="' + String(si).padStart(2, '0') + '_' + esc(name) + '"' + (styleStr ? ' style="' + styleStr + '"' : '') + '>' + tb;
+      };
+
+      if (blk.type === 'hero') {
+        parts.push(
+          open('hero' + (blk.layout === 'split' ? ' layout-split' : ''), '首图') +
+          (heroSrc
+            ? '<img src="' + heroSrc + '" alt="主图" data-pick-slot="hero" title="点击在右侧外置抽屉切换主图候选">'
+            : '<div class="placeholder-hero"><div style="font-size:18px;font-weight:700">👈 左侧选类目 → 手机扫码拍图 → 弹窗勾选生成项</div><div>豆包自动识别款式并生成全套多候选图 · 顶部可随时切换 4 套高定配色风格</div></div>') +
+          '<div class="t" contenteditable="true"><div class="br">' + esc(brand) + ' · ' + esc(cat.en || '') + '</div><h1>' + esc(title) + '</h1><p>' + esc(keywords) + '</p></div>' +
+          '</section>'
+        );
+      } else if (blk.type === 'specs') {
+        var specs = [];
+        (cat.coreSpecFields || []).forEach(function (p) {
+          var v = (state.fields[p[0]] || '').trim();
+          specs.push([v || '点此填写', p[1]]);
+        });
+        parts.push(
+          open('sec tight surf-a', '核心参数') +
+          '<div class="specs-card"><div class="specs" style="grid-template-columns:repeat(' + Math.max(1, specs.length) + ',1fr)" contenteditable="true">' +
+          specs.map(function (x) { return '<div><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></div>'; }).join('') +
+          '</div></div><p class="lead" contenteditable="true">' + esc(lead) + '</p></section>'
+        );
+      } else if (blk.type === 'grades') {
+        var gs = cat.grades.filter(function (g) { return !!state.grades[g.key]; });
+        if (!gs.length && !state.generated) gs = cat.grades.slice(0, 3);
+        if (!gs.length) return;
+        parts.push(
+          open('sec surf-dark', '品质档位') +
+          '<h2 class="h" contenteditable="true">品质分级<small>QUALITY STANDARDS</small></h2>' +
+          gs.map(function (g) {
+            var cur = state.grades[g.key] || g.options[0];
+            return '<div class="row" contenteditable="true"><b>' + esc(g.label) + '</b><div class="opts">' +
+              g.options.map(function (o) { return '<span class="' + (cur === o ? 'on' : '') + '">' + esc(o) + '</span>'; }).join('') +
+              '</div><em>' + esc(g.desc) + '</em></div>';
+          }).join('') +
+          '<p class="note" contenteditable="true">高亮项为本品实测档位 · ' + esc(cat.gradeNote) + '</p></section>'
+        );
+      } else if (blk.type === 'full1') {
+        if (!fullList.length) return;
+        var gridCls = 'multi-grid cnt-' + Math.min(4, fullList.length);
+        parts.push(
+          open((blk.layout === 'inset' ? 'sec layout-inset' : 'sec full') + ' surf-b', '上手模特图') +
+          '<h2 class="h" contenteditable="true">佩戴实景<small>ON-BODY SHOWCASE</small></h2>' +
+          '<div class="' + gridCls + '">' + fullList.map(function (u) { return '<img src="' + u + '" alt="上手图" data-pick-slot="full1" title="点击在右侧外置抽屉选图或拼图">'; }).join('') + '</div>' +
+          '<p class="cap" contenteditable="true">' + esc(blk.caption || '上身 / 上手佩戴效果参考（示意）') + '</p>' +
+          '</section>'
+        );
+      } else if (blk.type === 'duo') {
+        if (!duoList.length) return;
+        var dc = blk.layout === 'stack'
+          ? 'duo layout-stack'
+          : ('multi-grid cnt-' + Math.min(4, duoList.length) + (blk.layout === 'gap' ? ' layout-gap' : ''));
+        parts.push(
+          open('sec full surf-white', '白底细节多图') +
+          '<h2 class="h" contenteditable="true">细节工艺<small>CRAFT &amp; WHITE STUDIO</small></h2>' +
+          '<div class="' + dc + '">' + duoList.map(function (u) { return '<img src="' + u + '" alt="白底细节图" data-pick-slot="duo" title="点击在右侧外置抽屉选图或拼图">'; }).join('') + '</div>' +
+          '<p class="cap" contenteditable="true">' + esc(blk.caption || '纯白底细节与工艺多角度展示') + '</p>' +
+          '</section>'
+        );
+      } else if (blk.type === 'params') {
+        var rows = [];
+        cat.fields.forEach(function (f) {
+          var v = (state.fields[f.key] || '').trim();
+          if (v) rows.push([f.label.replace(/（.*?）/g, ''), v]);
+        });
+        if (!rows.length) {
+          rows = cat.fields.slice(0, 5).map(function (f) { return [f.label.replace(/（.*?）/g, ''), f.placeholder || '点此点击修改']; });
+        }
+        parts.push(
+          open('sec surf-a', '参数表') +
+          '<h2 class="h" contenteditable="true">规格参数<small>SPECIFICATIONS</small></h2>' +
+          '<table contenteditable="true">' + rows.map(function (r) { return '<tr><th>' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>' +
+          '<p class="note" contenteditable="true">尺寸、重量为人工测量，可能有细微误差。</p></section>'
+        );
+      } else if (blk.type === 'cert') {
+        if (!state.images.cert) return;
+        parts.push(open('sec surf-white', '鉴定证书') + '<h2 class="h" contenteditable="true">权威证书<small>CERTIFICATE</small></h2><img class="doc" src="' + state.images.cert + '" alt="证书"><p class="note" contenteditable="true">' + esc([state.certOrg, state.certNo].filter(Boolean).join(' · ') || '支持官网查询') + '</p></section>');
+      } else if (blk.type === 'pack') {
+        if (!packSrc) return;
+        var packSurf = state.theme === 'black_gold' ? 'surf-dark' : 'surf-b';
+        parts.push(
+          open((blk.layout === 'inset' ? 'sec layout-inset' : 'sec full') + ' ' + packSurf, '包装礼盒') +
+          '<h2 class="h" contenteditable="true">礼盒包装<small>UNBOXING &amp; GIFT</small></h2>' +
+          '<img class="photo" src="' + packSrc + '" alt="包装" data-pick-slot="pack" title="点击在右侧外置抽屉切换礼盒图"><p class="cap" contenteditable="true">' + esc(state.packDesc || '精美礼盒与防尘袋整套发货') + '</p>' +
+          '</section>'
+        );
+      } else if (blk.type === 'notices') {
+        parts.push(
+          open('sec surf-a', '买前须知') +
+          '<h2 class="h" contenteditable="true">买前须知<small>BEFORE YOU BUY</small></h2>' +
+          '<div class="lines' + (blk.layout === 'single' ? ' layout-single' : '') + '" contenteditable="true">' +
+          cat.notices.slice(0, 4).map(function (n) { return '<div><b>' + esc(n.title) + '</b>' + esc(n.text) + '</div>'; }).join('') +
+          '</div></section>'
+        );
+      } else if (blk.type === 'care') {
+        parts.push(
+          open('sec surf-white', '保养攻略') +
+          '<h2 class="h" contenteditable="true">日常保养<small>CARE GUIDE</small></h2>' +
+          '<div class="icons' + (blk.layout === '2col' ? ' layout-2col' : '') + '" contenteditable="true">' +
+          cat.care.map(function (c) { return '<div>' + (CARE_SVG[c.icon] || CARE_SVG.check) + '<b>' + esc(c.title) + '</b><span>' + esc(c.desc) + '</span></div>'; }).join('') +
+          '</div></section>'
+        );
+      } else if (blk.type === 'custom') {
+        if (blk.layout === 'text_only') {
+          parts.push(open('sec surf-a', '自定义文案') + '<div class="custom-text-card" contenteditable="true"><h3>' + esc(blk.title) + '</h3><p>' + esc(blk.text) + '</p></div></section>');
+        } else if (blk.layout === 'left_img' || blk.layout === 'right_img') {
+          parts.push(open('sec surf-b', '图文分栏') + '<div class="custom-split' + (blk.layout === 'right_img' ? ' layout-right-img' : '') + '"><div class="cs-img">' + (blk.src ? '<img src="' + blk.src + '">' : '<div class="placeholder-hero" style="height:220px">点右上角换图</div>') + '</div><div contenteditable="true"><h3>' + esc(blk.title) + '</h3><p>' + esc(blk.text) + '</p></div></div></section>');
+        } else {
+          parts.push(open('sec surf-white', '自定义图块') + (blk.title ? '<h2 class="h" contenteditable="true">' + esc(blk.title) + '</h2>' : '') + (blk.src ? '<img class="photo" src="' + blk.src + '">' : '<div class="placeholder-hero" style="height:220px">点右上角换图</div>') + '</section>');
+        }
+      } else if (blk.type === 'service') {
+        parts.push(
+          open('sec tight surf-a', '服务保障') +
+          '<div class="svc" contenteditable="true">' +
+          state.services.map(function (s, i) { return '<div><b>' + esc(s) + '</b><span>' + (['安心购', '按约定发货', '贴心售后', '专属咨询'][i] || '店铺保障') + '</span></div>'; }).join('') +
+          '</div></section>'
+        );
+      }
+    });
+
+    page.innerHTML = parts.join('');
+    checkComplianceOnCanvas();
+  }
+
+  function applyResultPayload(data) {
+    if (!data || typeof data !== 'object') return;
+    if (data.category && RULES.categories[data.category]) {
+      state.category = data.category;
+      $('catTabs').querySelectorAll('.cat-tab').forEach(function (b) { b.classList.toggle('on', b.dataset.cat === state.category); });
+      if (!state.themePinned) applyTheme(CAT_DEFAULT_THEME[state.category] || 'cold_lux', false);
+    }
+    if (data.theme && THEME_NAMES[data.theme] && !state.themePinned) applyTheme(data.theme, false);
+    if (data.brand && !state.shopName) state.shopName = data.brand;
+    if (data.title) state.title = data.title;
+    if (data.keywords) state.keywords = data.keywords;
+    if (data.lead) state.lead = data.lead;
+    if (data.fields) state.fields = Object.assign({}, state.fields, data.fields);
+    if (data.grades) state.grades = Object.assign({}, state.grades, data.grades);
+    if (data.certOrg) state.certOrg = data.certOrg;
+    if (data.certNo) state.certNo = data.certNo;
+    if (data.packDesc) state.packDesc = data.packDesc;
+    if (data.images) {
+      ['hero', 'full1', 'duo1', 'duo2', 'cert', 'pack'].forEach(function (k) {
+        if (data.images[k]) state.images[k] = data.images[k];
+      });
+    }
+    if (data.imageCandidates && typeof data.imageCandidates === 'object') {
+      var ic = data.imageCandidates;
+      if (Array.isArray(ic.hero) && ic.hero.length) {
+        state.candidates.hero = ic.hero;
+        if (!state.selectedIdx.hero.length || state.selectedIdx.hero[0] >= ic.hero.length) state.selectedIdx.hero = [0];
+      }
+      if (Array.isArray(ic.full1) && ic.full1.length) {
+        state.candidates.full1 = ic.full1;
+        state.selectedIdx.full1 = ic.full1.length >= 2 ? [0, 1] : [0];
+      }
+      var duoPool = [];
+      ['duo', 'white', 'detail', 'duo1', 'duo2'].forEach(function (k) {
+        if (Array.isArray(ic[k])) duoPool = duoPool.concat(ic[k]);
+      });
+      if (duoPool.length) {
+        state.candidates.duo = duoPool;
+        state.selectedIdx.duo = duoPool.length >= 2 ? [0, 1] : [0];
+      }
+      if (Array.isArray(ic.pack) && ic.pack.length) {
+        state.candidates.pack = ic.pack;
+        if (!state.selectedIdx.pack.length || state.selectedIdx.pack[0] >= ic.pack.length) state.selectedIdx.pack = [0];
+      }
+    }
+    if (Array.isArray(data.customBlocks)) {
+      data.customBlocks.forEach(function (cb) { addCustom(cb.kind || 'custom_img', cb.src || '', cb.title || '亮点展示', cb.text || ''); });
+    }
+    if (data.chat_reply && data.chat_reply_id && data.chat_reply_id !== state.lastChatReplyId) {
+      state.lastChatReplyId = data.chat_reply_id;
+      appendChat('ai', data.chat_reply);
+      speakFeedback(data.chat_reply.slice(0, 42));
+    }
+    state.generated = true;
+    $('reopenOptSmallBtn').style.display = 'inline-block';
+    renderOutline();
+    renderPreview();
+    refreshGenModalPreviews();
+    if (state.activeDrawerSlot) openDrawer(state.activeDrawerSlot);
+  }
+
+  function refreshGenModalPreviews() {
+    var strip = $('gmPreviewStrip'), box = $('gmPreviewThumbs');
+    if (!strip || !box) return;
+    var urls = [];
+    ['hero', 'full1', 'duo', 'pack'].forEach(function (k) {
+      (state.candidates[k] || []).forEach(function (it) { if (it && it.src && urls.length < 10) urls.push(it.src); });
+    });
+    if (!urls.length) { strip.classList.remove('show'); return; }
+    box.innerHTML = urls.map(function (u) { return '<img src="' + u + '" alt="已生成预览">'; }).join('');
+    strip.classList.add('show');
+  }
+
+  async function focusDoubaoWindow() {
+    if (!IS_HTTP) { toast('请手动切换回豆包工作窗口'); return; }
+    try {
+      var r = await fetch('/api/focus-doubao', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }).then(function (x) { return x.json(); });
+      if (!r.ok) toast('请手动点程序坞的豆包工作图标切换');
+    } catch (e) {
+      toast('请手动切换回豆包工作窗口');
+    }
+  }
+
+  // ===== Dual-Position Real-Time Percentage Progress Card =====
+  function renderProgressCard(prog) {
+    if (!prog || !prog.message) return;
+    var card = $('progressCard');
+    var strip = $('canvasProgStrip');
+    card.className = 'progress-card show';
+    $('fallbackBox').style.display = 'none';
+    if ($('stallBox')) $('stallBox').style.display = 'none';
+
+    var isDone = prog.stage === 'done' || Number(prog.percent) >= 100;
+    var pct = isDone ? 100 : Math.max(4, Math.min(99, Number(prog.percent) || 12));
+
+    // Track stall duration while working
+    if (pct !== state.lastProgPct) {
+      state.lastProgPct = pct;
+      state.lastProgChangedAt = Date.now();
+      state.stallNotified = false;
+    }
+
+    // Mirror every new Doubao progress update directly into Chrome's left-bottom chat box!
+    var mirrorTxt = String(prog.chat_note || prog.message || '').trim();
+    if (mirrorTxt && mirrorTxt !== state.lastMirroredProgMsg) {
+      state.lastMirroredProgMsg = mirrorTxt;
+      appendChat('ai', (isDone ? '🎉 ' : '📢 ') + mirrorTxt);
+      if (isDone) speakFeedback('全套商详已经生成完成，请在右侧查看');
+    }
+
+    // Update browser tab title so user sees progress even if looking at another tab/window
+    document.title = isDone ? '✅ [已完成] 豆包珠宝商详工作台' : ('[' + pct + '%] 豆包生图中 · 珠宝商详工作台');
+
+    $('progPct').textContent = pct + '%';
+    $('progBarFill').style.width = pct + '%';
+    $('progDetail').textContent = prog.message;
+
+    $('cpPct').textContent = pct + '%';
+    $('cpFill').style.width = pct + '%';
+    $('cpTxt').textContent = prog.message;
+
+    var stageDefs = [
+      { k: 'copy', label: '① 款式识图与合规文案起草', th: 15 },
+      { k: 'hero', label: '② 质感场景主图生成', th: 40 },
+      { k: 'wear', label: '③ 上手 / 上身模特图生成', th: 70 },
+      { k: 'duo',  label: '④ 纯白底 / 细节 / 礼盒图生成', th: 92 },
+      { k: 'done', label: '⑤ 拼装高定商详并刷新画布', th: 100 },
+    ];
+    var stMap = prog.stages || {};
+    var stagesHtml = stageDefs.map(function (sd, idx) {
+      var rawVal = stMap[sd.k];
+      var cls = 'pending', ico = String(idx + 1), meta = '等待';
+      if (rawVal === 'done' || isDone || pct >= sd.th) {
+        cls = 'done'; ico = '✓'; meta = '完成 ✓';
+      } else if (rawVal && rawVal !== 'pending') {
+        cls = 'active'; ico = '⋯'; meta = String(rawVal);
+      } else if (prog.stage === sd.k || (idx > 0 && pct >= stageDefs[idx - 1].th && pct < sd.th) || (idx === 0 && pct > 0 && pct < sd.th)) {
+        cls = 'active'; ico = '⋯'; meta = '生成中';
+      }
+      return '<div class="stage-row ' + cls + '"><div class="stage-left"><span class="stage-ico">' + ico + '</span><span>' + sd.label + '</span></div><span style="font-size:11px">' + meta + '</span></div>';
+    }).join('');
+    $('stageList').innerHTML = stagesHtml;
+
+    // Sync Center Live Generation Progress Modal
+    var gm = $('genProgressModal'), gmHd = $('gmHd'), gmFill = $('gmBarFill'), gmAlert = $('gmAlertBox');
+    if (gm) {
+      $('gmPct').textContent = pct + '%';
+      gmFill.style.width = pct + '%';
+      gmFill.className = 'gm-bar-fill' + (isDone ? ' done' : '');
+      $('gmMsgBox').textContent = prog.message;
+      $('gmStageList').innerHTML = stagesHtml;
+      refreshGenModalPreviews();
+      gmAlert.style.display = 'none';
+      $('gmCopyFallbackBtn').style.display = 'none';
+      $('gmDoneBtn').style.display = isDone ? 'inline-block' : 'none';
+      $('gmMinimizeBtn').style.display = isDone ? 'none' : 'inline-block';
+    }
+
+    if (isDone) {
+      card.className = 'progress-card show done';
+      $('progTitle').textContent = '✅ 100% 生成完成，已无缝上墙';
+      if (gm) {
+        gmHd.className = 'gm-hd done';
+        $('gmTitle').textContent = '🎉 100% 全部生成完成！';
+        $('gmSub').textContent = '商详已自动载入高定多底色画布，点任意图片可在外侧抽屉切换或拼图';
+      }
+      setTimeout(function () { strip.classList.remove('show'); }, 2200);
+    } else if (prog.needs_attention) {
+      card.className = 'progress-card show fallback';
+      $('progTitle').textContent = '🔔 豆包发来消息，请查看确认';
+      if ($('stallBox')) {
+        $('stallMsg').textContent = '🔔 豆包提示：' + prog.message;
+        $('stallBox').style.display = 'block';
+      }
+      if (gm) {
+        gmHd.className = 'gm-hd warn';
+        $('gmTitle').textContent = '🔔 豆包发来消息，请切回查看';
+        $('gmSub').textContent = '豆包工作可能正在等您确认一条消息';
+        $('gmAlertMsg').textContent = '🔔 豆包提示：' + prog.message;
+        gmAlert.style.display = 'block';
+      }
+      strip.classList.remove('show');
+    } else if (state.agentStatus === 'offline' && pct < 15) {
+      card.className = 'progress-card show fallback';
+      $('progTitle').textContent = '⏸ 豆包监听未开启，需发送兜底指令';
+      $('fallbackBox').style.display = 'block';
+      if (gm) {
+        gmHd.className = 'gm-hd warn';
+        $('gmTitle').textContent = '⏸ 当前未连上豆包工作';
+        $('gmSub').textContent = '您的生成清单已保存，切回豆包发一句「开始生成」即可立刻续跑';
+        $('gmAlertMsg').textContent = '未检测到豆包工作后台守候（请确保是从豆包工作里说「打开珠宝商详生成器」启动的）。点下方按钮复制指令发给豆包即可触发：';
+        $('gmCopyFallbackBtn').style.display = 'inline-block';
+        gmAlert.style.display = 'block';
+      }
+      strip.classList.remove('show');
+    } else {
+      $('progTitle').textContent = state.agentStatus === 'working' ? '⚡ 豆包已接单，正在全速生图…' : '⚡ 豆包正在无感生图…';
+      if (gm) {
+        gmHd.className = 'gm-hd';
+        $('gmTitle').textContent = state.agentStatus === 'working' ? '⚡ 豆包已接单，正在全速生图…' : '⚡ 豆包正在无感生图…';
+        $('gmSub').textContent = '请稍候，每生成完一组图都会实时出现在下方预览并自动上墙';
+      }
+      strip.classList.add('show');
+      if (state.agentStatus === 'working' && state.lastProgChangedAt && (Date.now() - state.lastProgChangedAt) > 25000) {
+        var stallTip = '🔔 进度已在 ' + pct + '% 停留超过 25 秒——豆包工作可能在后台等你点「允许/确认」或发了新消息（建议把豆包底部的「按需确认」改为自动执行）：';
+        if ($('stallBox')) {
+          $('stallMsg').textContent = stallTip;
+          $('stallBox').style.display = 'block';
+        }
+        if (gm) {
+          $('gmAlertMsg').textContent = stallTip;
+          gmAlert.style.display = 'block';
+        }
+        if (!state.stallNotified) {
+          state.stallNotified = true;
+          appendChat('sys', '🔔 提示：若豆包工作开启了「按需确认」，请点上方「🪟 切回豆包」看一眼是否有待确认消息。');
+          reportClientLog('progress_stalled_25s', { pct: pct, stage: prog.stage }, 'warn');
+        }
+      }
+    }
+  }
+
+  async function submitGenerationTask() {
+    if (!state.pendingPhoto) { toast('请先扫码拍照或选一张实拍图'); return; }
+    $('optionsModal').classList.remove('open');
+    var cat = RULES.categories[state.category];
+    if (!state.images.hero) state.images.hero = state.pendingPhoto;
+    state.title = state.title || (cat.label + '甄选款（豆包生图后自动更新）');
+    state.lead = state.lead || cat.sellingPoints[0] || '';
+    state.generated = true;
+    $('reopenOptSmallBtn').style.display = 'inline-block';
+    renderPreview();
+
+    if (!IS_HTTP) {
+      toast('离线单文件模式：已用实拍图生成基础商详');
+      return;
+    }
+
+    var btn = $('openOptionsBtn');
+    btn.disabled = true; btn.textContent = '⚡ 正在唤醒豆包无感出图…';
+    // Immediately pop centered live progress modal right where the user's eyes are!
+    state.progModalDismissed = false;
+    if ($('genProgressModal')) $('genProgressModal').classList.add('open');
+    renderProgressCard({ stage: 'copy', percent: 8, message: '正在提交您的生成清单并唤醒豆包工作…' });
+    try {
+      var res = await fetch('/api/confirm-generate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          shop_name: state.shopName,
+          category: state.category,
+          category_label: cat.label,
+          theme: state.theme,
+          image_data_url: state.pendingPhoto,
+          generation_options: state.genOptions,
+        })
+      }).then(function (r) { return r.json(); });
+      if (!res.ok) throw new Error(res.error || '提交失败');
+      state.lastDoubaoPrompt = res.doubao_prompt || '开始生成';
+      var stAfter = res.agent_status || (res.agent_listening ? 'listening' : 'offline');
+      if (stAfter === 'listening' || stAfter === 'working') {
+        updateAgentBadge('working');
+        renderProgressCard({ stage: 'copy', percent: 15, message: '✅ 豆包已 0.3 秒无感接单，正在按您的选项清单识图并生图，出完一组立刻上墙！' });
+        appendChat('sys', '⚡ 已提交生成清单给豆包工作（免切窗口自动出图中）');
+        toast('豆包已无感接单出图中，请看实时百分比进度！');
+      } else {
+        updateAgentBadge('offline');
+        try { await navigator.clipboard.writeText(state.lastDoubaoPrompt); } catch (e) {}
+        renderProgressCard({ stage: 'queued', percent: 8, message: '已保存您的勾选清单。当前未检测到豆包守候，已复制「开始生成」，发给豆包后进度条自动启动。' });
+        toast('已复制兜底指令「开始生成」，切回豆包发一句即可触发');
+      }
+    } catch (e) {
+      toast('提交失败：' + e.message);
+    } finally {
+      btn.disabled = false; btn.textContent = '✨ 重新勾选或补充生成素材 →';
+    }
+  }
+
+  // ===== In-Page Doubao Chat & Voice-to-Edit =====
+  var voiceActive = false, recognition = null;
+
+  function appendChat(role, text) {
+    var box = $('chatHistory');
+    var div = document.createElement('div');
+    div.className = 'chat-msg ' + role;
+    div.textContent = text;
+    box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function speakFeedback(msg) {
+    if (!voiceActive || !('speechSynthesis' in window) || !msg) return;
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(msg);
+      u.lang = 'zh-CN'; u.rate = 1.08;
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+
+  function tryLocalInstantCommand(text) {
+    // 1. Switch 4 Aesthetic Themes (0.1s)
+    if (/黑金|宫廷|古法/.test(text)) { applyTheme('black_gold', true); renderPreview(); return '⚡ 已秒切为「黑金东方风」多底色节奏！'; }
+    if (/冷奢|极简白|极简冷/.test(text)) { applyTheme('cold_lux', true); renderPreview(); return '⚡ 已秒切为「极简冷奢风」多底色节奏！'; }
+    if (/玉韵|东方玉|墨绿|翡翠风/.test(text)) { applyTheme('jade_zen', true); renderPreview(); return '⚡ 已秒切为「东方玉韵风」多底色节奏！'; }
+    if (/法式|柔光|丝绒|珍珠风/.test(text)) { applyTheme('french_silk', true); renderPreview(); return '⚡ 已秒切为「法式柔光风」多底色节奏！'; }
+
+    // 2. Switch Hero Candidate (0.1s)
+    if (/主图|首图/.test(text) && /下一张|换一张|第二张|第2张|第三张|第3张|第一张|第1张/.test(text)) {
+      var pool = state.candidates.hero || [];
+      if (pool.length >= 2) {
+        var cur = (state.selectedIdx.hero && state.selectedIdx.hero[0]) || 0;
+        var nxt = (cur + 1) % pool.length;
+        if (/第一|第1/.test(text)) nxt = 0;
+        else if (/第二|第2/.test(text)) nxt = Math.min(1, pool.length - 1);
+        else if (/第三|第3/.test(text)) nxt = Math.min(2, pool.length - 1);
+        toggleCandidate('hero', nxt, false);
+        return '⚡ 已秒切首图为第 ' + (nxt + 1) + ' 张候选（' + (pool[nxt].label || '候选') + '）！';
+      }
+    }
+
+    // 3. Hide / Show / Reorder Blocks (0.1s)
+    if (/隐藏|去掉|删除/.test(text) && /白底|包装|细节|证书|品质|保养|须知|上手|模特/.test(text)) {
+      var map = { 白底: 'duo', 细节: 'duo', 包装: 'pack', 证书: 'cert', 品质: 'grades', 保养: 'care', 须知: 'notices', 上手: 'full1', 模特: 'full1' };
+      for (var kw in map) {
+        if (text.indexOf(kw) > -1) {
+          var blk = findBlock(map[kw]);
+          if (blk) { blk.hidden = true; renderOutline(); renderPreview(); return '⚡ 已立刻隐藏「' + blk.label + '」模块（说「显示' + kw + '」可恢复）。'; }
+        }
+      }
+    }
+    if (/显示|恢复/.test(text) && /白底|包装|细节|品质|保养|须知|上手|模特/.test(text)) {
+      var map2 = { 白底: 'duo', 细节: 'duo', 包装: 'pack', 品质: 'grades', 保养: 'care', 须知: 'notices', 上手: 'full1', 模特: 'full1' };
+      for (var kw2 in map2) {
+        if (text.indexOf(kw2) > -1) {
+          var blk2 = findBlock(map2[kw2]);
+          if (blk2) { blk2.hidden = false; renderOutline(); renderPreview(); return '⚡ 已恢复显示「' + blk2.label + '」模块。'; }
+        }
+      }
+    }
+    if (/移到最下|放到最下|放到底部|移到底部/.test(text) && /包装|须知|保养|参数/.test(text)) {
+      var m3 = { 包装: 'pack', 须知: 'notices', 保养: 'care', 参数: 'params' };
+      for (var k3 in m3) {
+        if (text.indexOf(k3) > -1) {
+          var i3 = state.blocks.findIndex(function (x) { return x.id === m3[k3]; });
+          if (i3 > -1) {
+            var it3 = state.blocks.splice(i3, 1)[0];
+            var svcI = state.blocks.findIndex(function (x) { return x.id === 'service'; });
+            state.blocks.splice(svcI > -1 ? svcI : state.blocks.length, 0, it3);
+            renderOutline(); renderPreview();
+            return '⚡ 已把「' + it3.label + '」移到详情页底部！';
+          }
+        }
+      }
+    }
+    var mTitle = text.match(/(?:把)?标题改成[「“"]?(.+?)[」”"]?$/);
+    if (mTitle && mTitle[1]) {
+      state.title = mTitle[1].trim();
+      renderPreview();
+      return '⚡ 已立刻把首图标题改为「' + state.title + '」！';
+    }
+    return '';
+  }
+
+  async function sendChatEdit(rawText, targetSlot) {
+    var text = String(rawText || '').trim();
+    if (!text) return;
+    appendChat('user', text);
+
+    // Tier 1: 0.2s Local Instant Command
+    var localReply = tryLocalInstantCommand(text);
+    if (localReply) {
+      appendChat('ai', localReply);
+      speakFeedback(localReply.replace(/[⚡「」]/g, ''));
+      return;
+    }
+
+    if (!IS_HTTP) {
+      appendChat('ai', '离线单文件模式下支持直接切换风格、隐藏模块、改标题；重新生图请在豆包工作内打开。');
+      return;
+    }
+
+    // Tier 2: Real Backend AI Edit via DoubaoWork
+    appendChat('sys', '⚡ 正在发送修改要求给豆包工作…');
+    try {
+      var res = await fetch('/api/chat-edit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          instruction: text,
+          target_slot: targetSlot || state.activeDrawerSlot || '',
+          shop_name: state.shopName,
+          category: state.category,
+          category_label: (RULES && RULES.categories[state.category] && RULES.categories[state.category].label) || state.category,
+          theme: state.theme,
+          current_title: state.title,
+          current_keywords: state.keywords,
+          image_data_url: state.pendingPhoto || '',
+        })
+      }).then(function (r) { return r.ok ? r.json() : { ok: false, fallback_old_shell: r.status === 404 }; });
+
+      if (res && res.ok) {
+        state.agentListening = !!res.agent_listening;
+        state.lastDoubaoPrompt = res.doubao_prompt || ('按工作台最新指令修改：' + text);
+        if (state.agentListening) {
+          renderProgressCard({ stage: 'hero', percent: 25, message: '⚡ 豆包已无感收到改稿指令：「' + text + '」，正在处理并热刷新画布…' });
+          appendChat('ai', '已无感派单给豆包，改完后会自动刷新右侧画布并通知您！');
+          speakFeedback('已收到，豆包正在帮您修改');
+        } else {
+          try { await navigator.clipboard.writeText(state.lastDoubaoPrompt); } catch (e) {}
+          appendChat('ai', '豆包守候窗口已超时暂停。已帮您把这条修改指令复制到剪贴板，发给豆包后立刻自动热刷新！');
+          renderProgressCard({ stage: 'queued', percent: 10, message: '请切回豆包发送刚复制的修改指令以恢复自动刷新。' });
+        }
+      } else {
+        try { await navigator.clipboard.writeText('请修改当前详情页：' + text); } catch (e) {}
+        appendChat('ai', '已复制修改指令，请发给豆包即可执行（升级最新 Skill 包后可免切窗口直连）。');
+      }
+    } catch (e) {
+      appendChat('ai', '发送失败：' + e.message);
+    }
+  }
+
+  function stopVoiceMode() {
+    voiceActive = false;
+    $('voiceToggleBtn').classList.remove('listening');
+    $('voiceToggleBtn').textContent = '🎙 语音';
+    $('voiceLiveBar').classList.remove('show');
+    if (recognition) { try { recognition.stop(); } catch (e) {} recognition = null; }
+  }
+
+  function startVoiceMode() {
+    voiceActive = true;
+    $('voiceToggleBtn').classList.add('listening');
+    $('voiceToggleBtn').textContent = '🔴 停止';
+    $('voiceLiveBar').classList.add('show');
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+      $('voiceLiveTxt').textContent = '🎙 当前浏览器不支持原生语音识别，请直接打字或使用系统听写输入';
+      return;
+    }
+    try {
+      recognition = new SR();
+      recognition.lang = 'zh-CN';
+      recognition.continuous = true;
+      recognition.interimResults = true;
+      $('voiceLiveTxt').textContent = '🎙 正在聆听，直接说想改什么（如「换成黑金风格」「多补2张上手图」）…';
+      recognition.onresult = function (ev) {
+        var interim = '', finalTxt = '';
+        for (var i = ev.resultIndex; i < ev.results.length; i++) {
+          var tr = ev.results[i][0].transcript;
+          if (ev.results[i].isFinal) finalTxt += tr;
+          else interim += tr;
+        }
+        if (interim) $('voiceLiveTxt').textContent = '🎙 识别中：' + interim;
+        if (finalTxt.trim()) {
+          $('voiceLiveTxt').textContent = '🎙 已执行：' + finalTxt.trim();
+          sendChatEdit(finalTxt.trim());
+        }
+      };
+      recognition.onerror = function (ev) {
+        $('voiceLiveTxt').textContent = '🎙 语音服务暂不可用（' + (ev.error || 'network') + '），可直接打字发送';
+      };
+      recognition.onend = function () {
+        if (voiceActive && recognition) { try { recognition.start(); } catch (e) {} }
+      };
+      recognition.start();
+    } catch (e) {
+      $('voiceLiveTxt').textContent = '🎙 无法开启麦克风，请允许浏览器权限或直接打字';
+    }
+  }
+
+  // ===== Live Polling =====
+  async function pollOnce() {
+    try {
+      var r = await fetch('/api/poll?pv=' + state.photoVersion + '&rv=' + state.resultVersion).then(function (x) { return x.json(); });
+      if (!r.ok) return;
+      var st = r.agent_status || (r.agent_listening ? 'listening' : 'offline');
+      updateAgentBadge(st);
+
+      if (r.photo_version > state.photoVersion && r.photo_data_url) {
+        state.photoVersion = r.photo_version;
+        if (r.photo_category && RULES.categories[r.photo_category]) {
+          state.category = r.photo_category;
+          $('catTabs').querySelectorAll('.cat-tab').forEach(function (b) { b.classList.toggle('on', b.dataset.cat === state.category); });
+          if (!state.themePinned) applyTheme(CAT_DEFAULT_THEME[state.category] || 'cold_lux', false);
+        }
+        showConfirmPhoto(r.photo_data_url, '✓ 已收到手机扫码实拍图', true);
+        toast('已清空旧款并载入新实拍图，点确认选择要生成的内容！');
+      }
+      if (r.progress && (state.generated || r.progress.stage !== 'queued')) {
+        renderProgressCard(r.progress);
+      }
+      if (r.result_version > state.resultVersion && r.result) {
+        state.resultVersion = r.result_version;
+        applyResultPayload(r.result);
+        if (!r.progress || r.progress.stage === 'done' || Number(r.progress.percent) >= 100) {
+          renderProgressCard({ stage: 'done', percent: 100, message: '全部已选素材已无缝上墙！点任意图片可在右侧外置抽屉切换或拼图。' });
+        }
+        toast('右侧画布已自动热刷新最新商详素材！');
+      }
+    } catch (e) {}
+  }
+
+  function startPolling() {
+    if (!IS_HTTP) return;
+    pollOnce();
+    setInterval(pollOnce, 1000);
+  }
+
+  // ===== Export Helpers =====
+  function fileBase() { return ((state.shopName || '珠宝') + '_' + (state.title || RULES.categories[state.category].label)).replace(/[\\/:*?"<>|\s]+/g, '_').slice(0, 46); }
+  function dl(blobOrUrl, name) {
+    var a = document.createElement('a'), rev = false;
+    if (blobOrUrl instanceof Blob) { a.href = URL.createObjectURL(blobOrUrl); rev = true; } else a.href = blobOrUrl;
+    a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    if (rev) setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+  }
+  async function unscaled(fn) {
+    var st = $('previewStage'), pg = $('pdpPage'), prev = st.style.transform;
+    st.style.transform = 'none'; pg.classList.add('exporting');
+    try { return await fn(pg); } finally { pg.classList.remove('exporting'); st.style.transform = prev; }
+  }
+
+  function promptAfterExport(exportName) {
+    showUpdateBar(
+      '✅ 「' + exportName + '」已保存！如需继续做下一款商品，点右侧按钮立刻清空画布。',
+      '<button type="button" id="postExportClearBtn">🧹 清空画布做下一款</button><button type="button" style="background:rgba(255,255,255,.16);color:#fff" onclick="document.getElementById(\'updateBar\').style.display=\'none\'">继续导出其他格式</button>'
+    );
+    var b = $('postExportClearBtn');
+    if (b) b.onclick = function () { resetSessionForNextSku(true); };
+  }
+
+  async function exportPng() {
+    var btn = $('exportPngBtn'); btn.disabled = true; btn.textContent = '生成中…';
+    try {
+      await unscaled(async function (pg) {
+        var bg = getComputedStyle(pg).backgroundColor || '#ffffff';
+        var sc = Math.max(1, Math.min(2, 15500 / Math.max(1, pg.offsetHeight)));
+        dl(await window.modernScreenshot.domToPng(pg, { scale: sc, backgroundColor: bg }), fileBase() + '.png');
+      });
+      toast('高清长图 PNG 已保存');
+      promptAfterExport('高清长图 PNG');
+    } catch (e) { toast('导出失败：' + e.message); }
+    finally { btn.disabled = false; btn.textContent = '导出长图 PNG'; }
+  }
+
+  async function exportSlices() {
+    var btn = $('exportSlicesBtn'); btn.disabled = true; btn.textContent = '切片打包中…';
+    try {
+      var files = [];
+      await unscaled(async function (pg) {
+        var secs = pg.querySelectorAll(':scope > section');
+        for (var i = 0; i < secs.length; i++) {
+          if (!secs[i].offsetHeight) continue;
+          var sbg = getComputedStyle(secs[i]).backgroundColor || getComputedStyle(pg).backgroundColor || '#ffffff';
+          var blob = await window.modernScreenshot.domToBlob(secs[i], { scale: 2, backgroundColor: sbg, type: 'image/png' });
+          files.push({ name: (secs[i].getAttribute('data-slice') || ('part_' + (i + 1))) + '.png', data: new Uint8Array(await blob.arrayBuffer()) });
+        }
+      });
+      dl(buildZip(files), fileBase() + '_抖店切片.zip');
+      toast('已保存 ' + files.length + ' 张抖店切片 ZIP');
+      promptAfterExport('抖店切片 ZIP');
+    } catch (e) { toast('切片失败：' + e.message); }
+    finally { btn.disabled = false; btn.textContent = '导出抖店切片 ZIP'; }
+  }
+
+  function exportHtml() {
+    var pg = $('pdpPage'), clone = pg.cloneNode(true);
+    clone.querySelectorAll('.mod-toolbar').forEach(function (n) { n.remove(); });
+    clone.querySelectorAll('[contenteditable],[draggable]').forEach(function (n) { n.removeAttribute('contenteditable'); n.removeAttribute('draggable'); });
+    var css = '';
+    Array.prototype.forEach.call(document.styleSheets, function (s) { try { Array.prototype.forEach.call(s.cssRules, function (r) { if (r.cssText.indexOf('#pdpPage') > -1) css += r.cssText + '\n'; }); } catch (e) {} });
+    var html = '<!doctype html>\n<html lang="zh-CN"><head><meta charset="utf-8"><title>' + esc(fileBase()) + '</title><style>body{margin:0;background:#e7e3dc}\n' + css + '</style></head><body>' + clone.outerHTML + '</body></html>';
+    dl(new Blob([html], { type: 'text/html;charset=utf-8' }), fileBase() + '_单文件.html');
+    toast('单文件 HTML 已保存');
+    promptAfterExport('单文件 HTML');
+  }
+
+  async function copyText() {
+    var clone = $('pdpPage').cloneNode(true);
+    clone.querySelectorAll('.mod-toolbar').forEach(function (n) { n.remove(); });
+    var txt = clone.innerText.replace(/\n{3,}/g, '\n\n').trim();
+    try { await navigator.clipboard.writeText(txt); toast('已复制商详文字清单'); } catch (e) { prompt('请复制：', txt); }
+  }
+
+  // ===== Event Binding =====
+  function bindEvents() {
+    $('shopForm').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var name = $('modalShopName').value.trim();
+      if (name.length < 2) return;
+      state.shopName = name; lsSet('doubao_pdp_shop', name);
+      $('shopBadge').textContent = '店铺：' + name;
+      $('shopModal').classList.remove('open');
+      renderPreview();
+      toast('欢迎，' + name + '！选类目扫码拍图即可按需出全套');
+    });
+    $('shopBadge').addEventListener('click', function () { $('modalShopName').value = state.shopName; $('shopModal').classList.add('open'); });
+
+    $('catTabs').addEventListener('click', function (ev) {
+      var b = ev.target.closest('.cat-tab'); if (!b) return;
+      state.category = b.dataset.cat;
+      $('catTabs').querySelectorAll('.cat-tab').forEach(function (x) { x.classList.toggle('on', x === b); });
+      state.themePinned = false;
+      applyTheme(CAT_DEFAULT_THEME[state.category] || 'cold_lux', false);
+      refreshQr();
+      renderPreview();
+    });
+
+    $('themeSeg').addEventListener('click', function (ev) {
+      var b = ev.target.closest('button[data-theme]'); if (!b) return;
+      applyTheme(b.dataset.theme, true);
+      renderPreview();
+      toast('已切换为：' + THEME_NAMES[state.theme]);
+    });
+
+    $('localPickBtn').addEventListener('click', function () { $('localFileInput').click(); });
+    $('localFileInput').addEventListener('change', async function () {
+      if (!this.files || !this.files[0]) return;
+      showConfirmPhoto(await compressFile(this.files[0], 1600), '✓ 已载入实拍图：' + this.files[0].name, true);
+      this.value = '';
+    });
+    $('rescanBtn').addEventListener('click', showQrStage);
+    if ($('clearNextBtn')) $('clearNextBtn').addEventListener('click', function () { resetSessionForNextSku(true); });
+    $('openOptionsBtn').addEventListener('click', openOptionsModal);
+    $('reopenOptSmallBtn').addEventListener('click', openOptionsModal);
+    $('closeOptModalBtn').addEventListener('click', function () { $('optionsModal').classList.remove('open'); });
+    $('cancelOptBtn').addEventListener('click', function () { $('optionsModal').classList.remove('open'); });
+    $('startGenBtn').addEventListener('click', submitGenerationTask);
+
+    $('copyFallbackCmdBtn').addEventListener('click', async function () {
+      var cmd = state.lastDoubaoPrompt || '开始生成';
+      try { await navigator.clipboard.writeText(cmd); toast('已复制兜底指令，切回豆包工作发送即可'); }
+      catch (e) { prompt('请切回豆包发送：', cmd); }
+    });
+
+    // Options modal controls
+    $('optGrid').addEventListener('change', function (ev) {
+      var chk = ev.target.closest('[data-opt-chk]'); if (!chk) return;
+      var k = chk.dataset.optChk;
+      state.genOptions[k].enabled = chk.checked;
+      chk.closest('.opt-item').classList.toggle('checked', chk.checked);
+      refreshOptionSummary();
+    });
+    $('optGrid').addEventListener('click', function (ev) {
+      var cb = ev.target.closest('.cnt-seg button');
+      if (cb) {
+        var seg = cb.closest('.cnt-seg');
+        state.genOptions[seg.dataset.cntFor].count = Number(cb.dataset.n);
+        seg.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === cb); });
+        refreshOptionSummary(); return;
+      }
+      var chip = ev.target.closest('.sub-chip');
+      if (chip) {
+        var wrap = chip.closest('[data-style-for]');
+        var k = wrap.dataset.styleFor;
+        if (k === 'hero') state.genOptions.hero.style = chip.dataset.val;
+        if (k === 'wear') state.genOptions.wear.part = chip.dataset.val;
+        wrap.querySelectorAll('.sub-chip').forEach(function (x) { x.classList.toggle('on', x === chip); });
+      }
+    });
+    document.querySelectorAll('.preset-pill').forEach(function (pill) {
+      pill.addEventListener('click', function () {
+        document.querySelectorAll('.preset-pill').forEach(function (p) { p.classList.toggle('on', p === pill); });
+        var p = pill.dataset.preset;
+        if (p === 'full') {
+          state.genOptions.hero.enabled = true; state.genOptions.hero.count = 3;
+          state.genOptions.wear.enabled = true; state.genOptions.wear.count = 4;
+          state.genOptions.white.enabled = true; state.genOptions.white.count = 2;
+          state.genOptions.detail.enabled = true; state.genOptions.detail.count = 2;
+          state.genOptions.pack.enabled = true; state.genOptions.pack.count = 2;
+          state.genOptions.copy.enabled = true;
+        } else if (p === 'fast') {
+          state.genOptions.hero.enabled = true; state.genOptions.hero.count = 2;
+          state.genOptions.wear.enabled = true; state.genOptions.wear.count = 2;
+          state.genOptions.white.enabled = true; state.genOptions.white.count = 1;
+          state.genOptions.detail.enabled = false;
+          state.genOptions.pack.enabled = true; state.genOptions.pack.count = 1;
+          state.genOptions.copy.enabled = true;
+        } else if (p === 'wearOnly') {
+          state.genOptions.hero.enabled = false;
+          state.genOptions.wear.enabled = true; state.genOptions.wear.count = 4;
+          state.genOptions.white.enabled = false;
+          state.genOptions.detail.enabled = false;
+          state.genOptions.pack.enabled = false;
+          state.genOptions.copy.enabled = false;
+        }
+        syncOptionsModalUI();
+      });
+    });
+
+    // External Candidate Drawer Controls
+    $('cdCloseBtn').addEventListener('click', closeDrawer);
+    $('cdBody').addEventListener('click', function (ev) {
+      var card = ev.target.closest('.cd-card');
+      if (!card || !state.activeDrawerSlot) return;
+      var meta = SLOT_META[state.activeDrawerSlot];
+      toggleCandidate(state.activeDrawerSlot, Number(card.dataset.cdIdx), !!meta.multi);
+    });
+    $('cdMoreBtn').addEventListener('click', function () {
+      if (!state.activeDrawerSlot) return;
+      var label = SLOT_META[state.activeDrawerSlot].title.replace('候选', '');
+      sendChatEdit('请帮我再多生成 2 张「' + label + '」，保留原有图片并追加新候选', state.activeDrawerSlot);
+    });
+    $('cdUploadBtn').addEventListener('click', function () {
+      var slot = state.activeDrawerSlot;
+      if (!slot) return;
+      pickOneImage(function (u) {
+        state.candidates[slot] = state.candidates[slot] || [];
+        state.candidates[slot].unshift({ src: u, label: '本地自传图' });
+        state.selectedIdx[slot] = [0];
+        if (slot !== 'duo') state.images[slot] = u;
+        renderPreview(); openDrawer(slot);
+        toast('已替换并加入该模块候选图');
+      });
+    });
+
+    // Left Module Outline
+    var olDrag = null;
+    $('moduleOutline').addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (t.dataset.olPick) openDrawer(t.dataset.olPick);
+      else if (t.dataset.olUp) shiftBlock(t.dataset.olUp, -1);
+      else if (t.dataset.olDn) shiftBlock(t.dataset.olDn, 1);
+      else if (t.dataset.olLay) cycleLayout(t.dataset.olLay);
+      else if (t.dataset.olTg) toggleBlock(t.dataset.olTg);
+    });
+    $('moduleOutline').addEventListener('dragstart', function (ev) { var it = ev.target.closest('.outline-item'); if (it) olDrag = it.dataset.olId; });
+    $('moduleOutline').addEventListener('dragover', function (ev) { if (olDrag && ev.target.closest('.outline-item')) ev.preventDefault(); });
+    $('moduleOutline').addEventListener('drop', function (ev) { var it = ev.target.closest('.outline-item'); if (olDrag && it) { ev.preventDefault(); moveBlock(olDrag, it.dataset.olId); olDrag = null; } });
+
+    document.querySelectorAll('[data-add-block]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var k = btn.dataset.addBlock;
+        if (k === 'custom_text') addCustom('custom_text');
+        else pickOneImage(function (u) { addCustom(k, u); });
+      });
+    });
+    $('resetOrderBtn').addEventListener('click', function () { state.blocks = defaultBlocks(); renderOutline(); renderPreview(); });
+
+    // Right Canvas Click / Drag / Toolbar
+    var cDrag = null, pg = $('pdpPage');
+    pg.addEventListener('input', checkComplianceOnCanvas);
+    pg.addEventListener('click', function (ev) {
+      var pickBtn = ev.target.closest('[data-b-pick]');
+      if (pickBtn) { ev.preventDefault(); ev.stopPropagation(); openDrawer(pickBtn.dataset.bPick); return; }
+      var imgSlot = ev.target.closest('[data-pick-slot]');
+      if (imgSlot) { ev.preventDefault(); openDrawer(imgSlot.dataset.pickSlot); return; }
+      var t = ev.target.closest('[data-b-lay],[data-b-img],[data-b-del]');
+      if (!t) return;
+      ev.preventDefault(); ev.stopPropagation();
+      if (t.dataset.bLay) cycleLayout(t.dataset.bLay);
+      else if (t.dataset.bDel) toggleBlock(t.dataset.bDel);
+      else if (t.dataset.bImg) {
+        var blk = findBlock(t.dataset.bImg); if (!blk) return;
+        pickOneImage(function (u) {
+          if (blk.type === 'custom') blk.src = u;
+          else {
+            state.images[blk.type] = u;
+            if (state.candidates[blk.type]) {
+              state.candidates[blk.type].unshift({ src: u, label: '自传图片' });
+              state.selectedIdx[blk.type] = [0];
+            }
+          }
+          renderPreview(); toast('图片已替换');
+        });
+      }
+    });
+    pg.addEventListener('dragstart', function (ev) {
+      var sec = ev.target.closest('.mod-block'); if (!sec) return;
+      if (ev.target.closest('[contenteditable="true"]') && !ev.target.closest('.drag-handle')) return;
+      cDrag = sec.dataset.blockId; sec.classList.add('dragging');
+    });
+    pg.addEventListener('dragend', function () { cDrag = null; pg.querySelectorAll('.mod-block').forEach(function (x) { x.classList.remove('dragging', 'drag-over'); }); });
+    pg.addEventListener('dragover', function (ev) {
+      if (!cDrag) return;
+      var sec = ev.target.closest('.mod-block'); if (!sec || sec.dataset.blockId === cDrag) return;
+      ev.preventDefault(); pg.querySelectorAll('.mod-block.drag-over').forEach(function (x) { x.classList.remove('drag-over'); }); sec.classList.add('drag-over');
+    });
+    pg.addEventListener('drop', function (ev) {
+      if (!cDrag) return;
+      var sec = ev.target.closest('.mod-block'); if (!sec) return;
+      ev.preventDefault(); var from = cDrag; cDrag = null; moveBlock(from, sec.dataset.blockId);
+    });
+
+    // Chat & Voice Controls
+    $('chatForm').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var v = $('chatInput').value; $('chatInput').value = '';
+      sendChatEdit(v);
+    });
+    $('chatInput').addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' && !ev.shiftKey) {
+        ev.preventDefault();
+        var v = $('chatInput').value; $('chatInput').value = '';
+        sendChatEdit(v);
+      }
+    });
+    $('chatQuickRow').addEventListener('click', function (ev) {
+      var q = ev.target.closest('.q-chip');
+      if (q) sendChatEdit(q.dataset.q);
+    });
+    $('voiceToggleBtn').addEventListener('click', function () { if (voiceActive) stopVoiceMode(); else startVoiceMode(); });
+    $('stopVoiceInlineBtn').addEventListener('click', stopVoiceMode);
+    if ($('focusDoubaoMiniBtn')) $('focusDoubaoMiniBtn').addEventListener('click', focusDoubaoWindow);
+    if ($('focusDoubaoStallBtn')) $('focusDoubaoStallBtn').addEventListener('click', focusDoubaoWindow);
+    if ($('gmFocusDoubaoBtn')) $('gmFocusDoubaoBtn').addEventListener('click', focusDoubaoWindow);
+    if ($('gmCopyFallbackBtn')) $('gmCopyFallbackBtn').addEventListener('click', async function () {
+      var cmd = state.lastDoubaoPrompt || '开始生成';
+      try { await navigator.clipboard.writeText(cmd); toast('已复制「' + cmd + '」，正在切回豆包工作…'); focusDoubaoWindow(); }
+      catch (e) { prompt('请切回豆包发送：', cmd); }
+    });
+    if ($('gmMinimizeBtn')) $('gmMinimizeBtn').addEventListener('click', function () {
+      state.progModalDismissed = true;
+      $('genProgressModal').classList.remove('open');
+      toast('已收起到画布顶部进度条，随时点击可重新展开');
+    });
+    if ($('gmDoneBtn')) $('gmDoneBtn').addEventListener('click', function () {
+      $('genProgressModal').classList.remove('open');
+    });
+    if ($('canvasProgStrip')) $('canvasProgStrip').addEventListener('click', function () {
+      state.progModalDismissed = false;
+      $('genProgressModal').classList.add('open');
+    });
+
+    $('zoomSeg').addEventListener('click', function (ev) {
+      var b = ev.target.closest('button[data-z]'); if (!b) return;
+      $('zoomSeg').querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      $('previewStage').style.transform = 'scale(' + b.dataset.z + ')';
+    });
+
+    $('exportPngBtn').addEventListener('click', exportPng);
+    $('exportSlicesBtn').addEventListener('click', exportSlices);
+    $('exportHtmlBtn').addEventListener('click', exportHtml);
+    $('copyTextBtn').addEventListener('click', copyText);
+    if ($('verBadge')) $('verBadge').addEventListener('click', function () { checkHotUpdate(true); });
+
+    // Diagnostics / Bug Report Modal
+    var latestDiagData = null;
+    async function openDiagModal() {
+      $('diagModal').classList.add('open');
+      $('diagSummary').textContent = '正在采集全链路诊断快照…';
+      $('diagEventsPre').textContent = '加载中…';
+      try {
+        var res = IS_HTTP ? await fetch('/api/diagnostics').then(function (r) { return r.json(); }) : { ok: false };
+        latestDiagData = (res && res.ok && res.diagnostics) ? res.diagnostics : { shell_version: 'offline', agent_status: state.agentStatus, events: [] };
+        latestDiagData.client_ua = navigator.userAgent;
+        latestDiagData.ui_state = { category: state.category, theme: state.theme, agentStatus: state.agentStatus, generated: state.generated, hasPendingPhoto: !!state.pendingPhoto };
+        latestDiagData.client_logs = localLogs.slice(-30);
+        var errs = (latestDiagData.events || []).filter(function (e) { return e.level === 'error' || e.level === 'warn'; }).length;
+        $('diagSummary').innerHTML =
+          '<b>版本：</b>v' + esc(latestDiagData.active_version || latestDiagData.shell_version) +
+          ' &nbsp;|&nbsp; <b>豆包状态：</b>' + esc(latestDiagData.agent_status) +
+          ' &nbsp;|&nbsp; <b>异常/告警数：</b>' + errs +
+          '<br><b>生成目录文件：</b>' + esc((latestDiagData.generated_files || []).join(', ') || '暂无') +
+          '<br><b>本地日志路径：</b>' + esc((latestDiagData.workdir || '') + '/diagnostics.jsonl');
+        var lines = (latestDiagData.events || []).slice(-25).map(function (e) {
+          return '[' + e.ts + '] [' + String(e.level || 'info').toUpperCase() + '] ' + e.event + ' ' + JSON.stringify(e.detail || {});
+        });
+        $('diagEventsPre').textContent = lines.length ? lines.join('\n') : '暂无运行事件记录';
+      } catch (e) {
+        $('diagSummary').textContent = '读取服务端诊断失败：' + e.message;
+      }
+    }
+    if ($('bugReportBtn')) $('bugReportBtn').addEventListener('click', openDiagModal);
+    if ($('closeDiagBtn')) $('closeDiagBtn').addEventListener('click', function () { $('diagModal').classList.remove('open'); });
+    if ($('cancelDiagBtn')) $('cancelDiagBtn').addEventListener('click', function () { $('diagModal').classList.remove('open'); });
+    if ($('copyDiagBtn')) $('copyDiagBtn').addEventListener('click', async function () {
+      var note = ($('diagUserNote').value || '').trim();
+      if (note) reportClientLog('user_bug_report', { note: note }, 'warn');
+      var report = '【珠宝商详工作台 Bug 诊断报告】\n' +
+        (note ? ('问题描述：' + note + '\n') : '') +
+        '版本：v' + ((latestDiagData && (latestDiagData.active_version || latestDiagData.shell_version)) || '2.3.3') +
+        ' | 豆包状态：' + state.agentStatus +
+        ' | 类目/主题：' + state.category + '/' + state.theme + '\n' +
+        '生成文件：' + (((latestDiagData && latestDiagData.generated_files) || []).join(', ') || '无') + '\n' +
+        '最近事件：\n' + ($('diagEventsPre').textContent || '');
+      try { await navigator.clipboard.writeText(report); toast('✅ 诊断报告已复制，直接粘贴发给开发者即可秒查！'); }
+      catch (e) { prompt('请复制诊断报告：', report); }
+    });
+    if ($('dlDiagBtn')) $('dlDiagBtn').addEventListener('click', function () {
+      var payload = Object.assign({ user_note: ($('diagUserNote').value || '').trim() }, latestDiagData || {});
+      dl(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' }), 'pdp-diagnostics-' + Date.now() + '.json');
+      toast('已保存诊断日志 JSON');
+    });
+  }
+
+  // ===== Static Hot-Update Checker =====
+  function semverGt(a, b) {
+    var pa = String(a || '0').replace(/^v/, '').split('.').map(Number);
+    var pb = String(b || '0').replace(/^v/, '').split('.').map(Number);
+    for (var i = 0; i < 3; i++) {
+      if ((pa[i] || 0) > (pb[i] || 0)) return true;
+      if ((pa[i] || 0) < (pb[i] || 0)) return false;
+    }
+    return false;
+  }
+
+  function showUpdateBar(text, actionsHtml) {
+    $('updateBarText').textContent = text;
+    $('updateBarAct').innerHTML = actionsHtml || '';
+    $('updateBar').style.display = 'flex';
+  }
+
+  async function checkHotUpdate(manual) {
+    if (!IS_HTTP) {
+      if (manual) toast('当前为离线单文件模式，请在豆包工作内启动以支持自动热更');
+      return;
+    }
+    if (manual) $('verBadge').textContent = '检查中…';
+    try {
+      var res = await fetch(manual ? '/api/update/check' : '/api/update/status', {
+        method: manual ? 'POST' : 'GET',
+        headers: manual ? { 'Content-Type': 'application/json' } : undefined,
+        body: manual ? '{}' : undefined,
+      }).then(function (r) { return r.json(); });
+      var up = res && res.update;
+      if (!up) return;
+      $('verBadge').textContent = 'v' + up.active_version + ' · 检查更新';
+
+      if (up.shell_upgrade_required) {
+        var note = (up.changelog || []).slice(0, 2).join('；');
+        showUpdateBar(
+          '🚀 发现大版本 v' + up.latest_version + (note ? '（' + note + '）' : '') + '，需更新 Skill 包以获得新能力',
+          '<a href="' + esc(up.skill_download_url) + '" target="_blank" rel="noopener">一键下载最新 .skill</a>'
+        );
+        return;
+      }
+      if (up.just_updated) {
+        var logStr = (up.changelog || []).slice(0, 2).join('；');
+        showUpdateBar(
+          '✨ 已免重装自动热更至 v' + up.active_version + (logStr ? '：' + logStr : ''),
+          '<button type="button" onclick="location.reload()">刷新应用新版界面</button><button type="button" style="background:rgba(255,255,255,.16);color:#fff" onclick="document.getElementById(\'updateBar\').style.display=\'none\'">知道了</button>'
+        );
+        if (manual) toast('已静默热更到 v' + up.active_version + '，点击上方刷新即可生效');
+        return;
+      }
+      if (up.last_error === 'offline_or_blocked' && Array.isArray(up.manifest_urls)) {
+        for (var i = 0; i < up.manifest_urls.length; i++) {
+          try {
+            var mf = await fetch(up.manifest_urls[i] + '?t=' + Date.now()).then(function (r) { return r.ok ? r.json() : null; });
+            if (mf && semverGt(mf.bundle_version, up.active_version)) {
+              showUpdateBar(
+                '🔔 发现新版本 v' + mf.bundle_version + '（' + (mf.changelog || []).slice(0, 2).join('；') + '）',
+                '<a href="' + esc(mf.skill_download_url || up.skill_download_url) + '" target="_blank" rel="noopener">下载最新 .skill</a>'
+              );
+              return;
+            }
+            if (mf) break;
+          } catch (e) {}
+        }
+      }
+      if (manual) toast('当前已是最新版 v' + up.active_version);
+    } catch (e) {
+      if (manual) toast('检查更新失败（网络不可用），不影响本地正常使用');
+    }
+  }
+
+  async function boot() {
+    RULES = window.__PDP_RULES__ || await fetch('/api/rules').then(function (r) { return r.json(); });
+    state.shopName = lsGet('doubao_pdp_shop') || '';
+    if (state.shopName) $('shopBadge').textContent = '店铺：' + state.shopName;
+
+    var order = RULES.categoryOrder || Object.keys(RULES.categories || {});
+    if (order.length) {
+      $('catTabs').innerHTML = order.map(function (cid, i) {
+        var c = RULES.categories[cid];
+        if (!c) return '';
+        return '<button class="cat-tab' + (i === 0 ? ' on' : '') + '" data-cat="' + esc(cid) + '">' + esc((c.icon || '✨') + ' ' + c.label) + '</button>';
+      }).join('');
+      if (!RULES.categories[state.category]) state.category = order[0];
+    }
+
+    applyTheme(CAT_DEFAULT_THEME[state.category] || 'cold_lux', false);
+
+    if (window.__PDP_PRELOAD__) {
+      applyResultPayload(window.__PDP_PRELOAD__);
+      if (state.images.hero) showConfirmPhoto(state.images.hero, '✓ 已载入实拍图');
+    }
+
+    renderOutline();
+    refreshQr();
+    bindEvents();
+    renderPreview();
+    startPolling();
+    checkHotUpdate(false);
+
+    if (!state.shopName) {
+      $('shopModal').classList.add('open');
+      setTimeout(function () { $('modalShopName').focus(); }, 60);
+    }
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>
